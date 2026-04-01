@@ -1,0 +1,351 @@
+/* 严格复刻原项目 appointment/my-list.vue 样式 */
+
+/* 本页 CSS 变量（与原项目 --appt-* 一致） */
+$appt-serif: Georgia, 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+$appt-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+
+.page {
+  min-height: 100vh;
+  position: relative;
+  padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ====== Page Background (= original .page-bg) ====== */
+.pageBg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 120% 80% at 100% -20%, rgba(244, 162, 97, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 90% 60% at -10% 40%, rgba(122, 174, 158, 0.12) 0%, transparent 50%),
+    linear-gradient(165deg, #fff9f0 0%, #f5f2ea 48%, #faf6ef 100%);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* ====== Page Header (= original .page-header glassmorphism sticky) ====== */
+.pageHeader {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 32px 28px;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 24px);
+  background: rgba(255, 250, 240, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(47, 79, 79, 0.07);
+}
+
+.headerBack {
+  width: 76px;
+  height: 76px;
+  margin-top: 4px;
+  border-radius: 24px;
+  background: rgba(47, 79, 79, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  &:active {
+    background: rgba(47, 79, 79, 0.08);
+    transform: scale(0.96);
+  }
+}
+
+.headerTitles {
+  flex: 1;
+  text-align: center;
+  padding-top: 8px;
+}
+
+.headerTitle {
+  display: block;
+  font-family: $appt-serif;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--text-primary, #2f4f4f);
+  line-height: 1.2;
+}
+
+.headerSub {
+  display: block;
+  margin-top: 12px;
+  font-family: $appt-sans;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--text-secondary, #6f8484);
+  letter-spacing: 0.5px;
+}
+
+.headerPlaceholder {
+  width: 76px;
+  flex-shrink: 0;
+}
+
+/* ====== Page Body ====== */
+.pageBody {
+  position: relative;
+  z-index: 1;
+  padding: 36px 32px 0;
+  min-height: 55vh;
+}
+
+/* ====== Loading ====== */
+.loadingWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 144px 0;
+}
+
+.loadingText {
+  font-size: 28px;
+  color: var(--medical-accent-strong, #d98a4c);
+}
+
+/* ====== Stage List ====== */
+.stageList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.stageItem {
+  margin-bottom: 40px;
+}
+
+/* ====== Stage Title (= original .stage-title-row) ====== */
+.stageTitleRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 20px;
+}
+
+.stageRail {
+  width: 6px;
+  min-height: 56px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  opacity: 0.85;
+}
+
+.stageTitleText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+}
+
+.stageName {
+  font-family: $appt-sans;
+  font-size: 32px;
+  font-weight: 700;
+  color: #2a403c;
+  letter-spacing: 0.5px;
+}
+
+.stageMeta {
+  font-family: $appt-sans;
+  font-size: 26px;
+  font-weight: 500;
+  color: #5c726e;
+}
+
+/* ====== Stage Sheet (= original .stage-list-sheet) ====== */
+.stageSheet {
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(47, 79, 79, 0.08);
+  overflow: hidden;
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.6) inset;
+}
+
+/* ====== Appointment Item ====== */
+.apptItem {
+  padding: 28px;
+}
+
+.apptItemDiv {
+  border-bottom: 1px solid rgba(47, 79, 79, 0.07);
+}
+
+/* Top line: type + status */
+.apptLineTop {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.apptKind {
+  font-family: $appt-sans;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text-primary, #2f4f4f);
+}
+
+.apptStatus {
+  font-size: 22px;
+  font-weight: 600;
+  padding: 6px 18px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+/* Status variants */
+.status_pending {
+  background: rgba(245, 158, 11, 0.15);
+  color: #b45309;
+}
+
+.status_accepted,
+.status_confirmed {
+  background: rgba(122, 174, 158, 0.2);
+  color: #2f5c50;
+}
+
+.status_scheduled {
+  background: rgba(59, 130, 246, 0.12);
+  color: #1d4ed8;
+}
+
+.status_completed {
+  background: rgba(34, 197, 94, 0.12);
+  color: #15803d;
+}
+
+.status_cancelled,
+.status_no_show {
+  background: rgba(239, 68, 68, 0.1);
+  color: #b91c1c;
+}
+
+/* Time line */
+.apptTime {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.apptTimeText {
+  font-family: $appt-sans;
+  font-size: 26px;
+  color: #5a6e6e;
+  line-height: 1.45;
+}
+
+/* Notes */
+.apptNote {
+  font-family: $appt-sans;
+  font-size: 24px;
+  line-height: 1.5;
+  color: var(--text-regular, #496464);
+  margin-bottom: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Footer */
+.apptLineFoot {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px dashed rgba(47, 79, 79, 0.08);
+}
+
+.apptCreated {
+  font-size: 22px;
+  color: #5a6e6e;
+}
+
+.apptDoneTag {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #2f6f4f;
+  background: rgba(122, 174, 158, 0.15);
+  padding: 6px 16px;
+  border-radius: 999px;
+}
+
+.apptDoneTagText {
+  font-size: 22px;
+  font-weight: 600;
+  color: #2f6f4f;
+}
+
+/* ====== Empty State ====== */
+.emptyState {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 128px 56px 96px;
+  gap: 24px;
+  text-align: center;
+}
+
+.emptyGlow {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 162, 97, 0.12) 0%, transparent 70%);
+  filter: blur(24px);
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.emptyTitle {
+  font-family: $appt-serif;
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--text-primary, #2f4f4f);
+}
+
+.emptyDesc {
+  font-family: $appt-sans;
+  font-size: 26px;
+  color: var(--text-secondary, #6f8484);
+  line-height: 1.55;
+  max-width: 520px;
+}

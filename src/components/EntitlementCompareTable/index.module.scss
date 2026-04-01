@@ -1,0 +1,109 @@
+.compare {
+  border: 1px solid #f3f4f6;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  background: #fff;
+}
+
+.scroll {
+  white-space: nowrap;
+}
+
+.table {
+  min-width: 640px;
+}
+
+.headerRow,
+.bodyRow {
+  display: flex;
+  align-items: stretch;
+}
+
+.cell {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 20px;
+  text-align: center;
+  border-bottom: 1px solid #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.featCell {
+  text-align: left;
+  justify-content: flex-start;
+  white-space: normal;
+  min-width: 216px;
+  max-width: 280px;
+  flex: none;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #fff;
+  box-shadow: 8px 0 16px -8px rgba(0, 0, 0, 0.06);
+}
+
+.headerCell {
+  background: #f9fafb;
+  padding: 16px 20px;
+}
+
+.headerCell.featCell {
+  z-index: 2;
+}
+
+.headerText {
+  font-size: 22px;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+.headerHi {
+  color: #d97706;
+  background: #fffbeb;
+
+  .headerText {
+    color: #d97706;
+  }
+}
+
+.featText {
+  font-size: 24px;
+  font-weight: 600;
+  color: #374151;
+  line-height: 1.35;
+}
+
+.cellHi {
+  background: #fffbf5;
+}
+
+.cellText {
+  font-size: 22px;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.cellUnlim {
+  font-size: 22px;
+  color: #059669;
+  font-weight: 600;
+}
+
+.cellDash {
+  font-size: 24px;
+  color: #d1d5db;
+}
+
+.cellOk {
+  font-size: 28px;
+  color: #10b981;
+  font-weight: 700;
+}
+
+.bodyRow:last-child .cell {
+  border-bottom: none;
+}

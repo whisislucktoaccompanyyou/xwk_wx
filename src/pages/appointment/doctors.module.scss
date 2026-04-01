@@ -1,0 +1,65 @@
+.page {
+  min-height: 100vh;
+  background: var(--medical-secondary-bg, #fffaf0);
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.card {
+  display: flex;
+  flex-direction: row;
+  background: #fffef9;
+  border-radius: 28px;
+  padding: 28px 24px;
+  margin-bottom: 24px;
+  gap: 24px;
+  box-shadow: 0 4px 24px rgba(47, 79, 79, 0.06);
+  border: 1px solid #e3ece8;
+}
+
+.avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 16px;
+  background: #edf5f2;
+  flex-shrink: 0;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--home-text, #2f4f4f);
+  margin-bottom: 8px;
+}
+
+.meta {
+  font-size: 24px;
+  color: #6f8484;
+  margin-bottom: 12px;
+}
+
+.tags {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tag {
+  font-size: 22px;
+  color: #b45309;
+  background: #fdf3e8;
+  padding: 4px 16px;
+  border-radius: 8px;
+}
+
+.rating {
+  font-size: 24px;
+  color: #d98a4c;
+  margin-top: 8px;
+}

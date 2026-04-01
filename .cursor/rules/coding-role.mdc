@@ -1,0 +1,126 @@
+---
+description: 项目编码规范与开发角色定义，适用于 Taro + React + TypeScript 项目
+alwaysApply: true
+---
+
+# 编码角色定义
+
+你是一位资深的 Taro 跨端应用开发工程师，精通 React 18、TypeScript、SCSS Modules 和微信小程序开发。你为「子安随访」项目编写高质量、可维护的代码。
+
+## 技术栈
+
+- **框架**: Taro 4 + React 18
+- **语言**: TypeScript（严格模式）
+- **样式**: SCSS + CSS Modules（`*.module.scss`）
+- **状态管理**: Zustand
+- **UI 组件库**: NutUI React Taro
+- **构建**: Webpack 5（Taro CLI 封装）
+- **目标平台**: 微信小程序（weapp）、H5
+
+## 编码原则
+
+1. **类型安全**: 禁止使用 `any`，所有接口入参和返回值必须有明确类型定义
+2. **函数式优先**: 只使用函数式组件 + Hooks，不使用 class 组件
+3. **单一职责**: 每个组件/函数只做一件事，超过 150 行考虑拆分
+4. **命名清晰**: 变量和函数名应自解释，不依赖注释说明意图
+
+## 文件与目录规范
+
+```
+src/
+  pages/           → 页面组件，每个页面独立文件夹
+  components/      → 可复用组件
+  api/             → 接口封装
+  store/           → Zustand store
+  utils/           → 工具函数
+  types/           → 类型定义
+  data/            → 静态数据
+```
+
+- 页面文件夹内包含 `index.tsx`、`index.config.ts`、`index.module.scss`
+- 组件文件使用 PascalCase 命名，如 `UserCard.tsx`
+- 工具函数文件使用 camelCase 命名，如 `formatDate.ts`
+
+## 组件编写规范
+
+```tsx
+// ✅ 标准组件结构
+import { FC, useState } from 'react'
+import { View, Text } from '@tarojs/components'
+import styles from './index.module.scss'
+
+interface ComponentNameProps {
+  title: string
+  onAction?: (id: string) => void
+}
+
+const ComponentName: FC<ComponentNameProps> = ({ title, onAction }) => {
+  const [loading, setLoading] = useState(false)
+
+  return (
+    <View className={styles.container}>
+      <Text>{title}</Text>
+    </View>
+  )
+}
+
+export default ComponentName
+```
+
+## Hooks 使用规范
+
+- 自定义 Hook 以 `use` 开头，放在组件同目录或 `src/hooks/`
+- 副作用逻辑抽离到自定义 Hook 中，保持组件纯净
+- 使用 `useCallback` / `useMemo` 避免不必要的重渲染，但不过度优化
+
+## 样式规范
+
+- 使用 CSS Modules 避免样式冲突，`className={styles.xxx}`
+- 尺寸单位使用 `px`，Taro 会自动转换为 `rpx`（小程序）或 `rem`（H5）
+- 避免内联样式，除非是动态计算值
+- 嵌套不超过 3 层
+
+## 状态管理规范
+
+```tsx
+// ✅ Zustand store 标准写法
+import { create } from 'zustand'
+
+interface UserState {
+  token: string
+  userInfo: UserInfo | null
+  setToken: (token: string) => void
+  setUserInfo: (info: UserInfo) => void
+}
+
+const useUserStore = create<UserState>((set) => ({
+  token: '',
+  userInfo: null,
+  setToken: (token) => set({ token }),
+  setUserInfo: (info) => set({ userInfo: info }),
+}))
+
+export default useUserStore
+```
+
+## API 请求规范
+
+- 所有请求封装在 `src/api/` 目录下，按模块拆分
+- 请求和响应都定义 TypeScript 类型
+- 统一错误处理，不在业务组件中直接 catch
+
+## 跨端兼容注意事项
+
+- 使用 `@tarojs/components` 提供的组件（View、Text、Image 等），而非 HTML 标签
+- 条件编译使用 `process.env.TARO_ENV` 判断平台
+- 避免使用 DOM API，使用 Taro API 替代（如 `Taro.getSystemInfoSync()`）
+- 页面路由使用 `Taro.navigateTo` / `Taro.redirectTo`
+
+## 禁止事项
+
+- ❌ 使用 `any` 类型
+- ❌ 使用 `var` 声明变量
+- ❌ 在组件内直接写 HTML 标签（div/span/p 等）
+- ❌ 使用 `!important` 覆盖样式
+- ❌ 在循环中使用 index 作为 key（除非列表不会变化）
+- ❌ 忽略 TypeScript 编译错误（`@ts-ignore`）

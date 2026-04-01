@@ -1,0 +1,221 @@
+.page {
+  min-height: 100vh;
+  background: var(--bg-page, #fffaf0);
+}
+
+/* ====== Nav Bar ====== */
+.navBar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  height: 96px;
+  padding: 0 32px;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--bg-white, #fffef9);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.03);
+}
+
+.navBarBack {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.navBarTitle {
+  flex: 1;
+  text-align: center;
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--text-primary, #2f4f4f);
+}
+
+.navBarPlaceholder {
+  width: 64px;
+  flex-shrink: 0;
+}
+
+.planContent {
+  padding-bottom: 40px;
+}
+
+/* ====== Phase Banner ====== */
+.phaseBanner {
+  margin: 24px 32px;
+  padding: 40px;
+  background: linear-gradient(135deg, #ffffff, #f0f7ff);
+  border-radius: var(--radius-lg, 18px);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.decoCircle {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  top: -60px;
+  right: -40px;
+  background: rgba(47, 128, 237, 0.05);
+  border-radius: 50%;
+}
+
+.phaseInner {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+.phaseTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 24px;
+  border-radius: var(--radius-round, 999px);
+  background: var(--primary-gradient-btn, #f08c00);
+}
+
+.phaseTagText {
+  font-size: 28px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.phaseDate {
+  font-size: 24px;
+  color: var(--text-secondary, #6f8484);
+  margin-top: 12px;
+}
+
+.checkinBtn {
+  position: relative;
+  z-index: 1;
+  padding: 14px 32px;
+  border-radius: var(--radius-round, 999px);
+  background: var(--primary-gradient-btn, #f08c00);
+  box-shadow: var(--shadow-primary, 0 6px 20px rgba(240, 140, 0, 0.22));
+  flex-shrink: 0;
+  margin-left: 24px;
+}
+
+.checkinBtnText {
+  font-size: 26px;
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* ====== Section Card ====== */
+.sectionCard {
+  background: var(--bg-white, #fffef9);
+  border-radius: var(--radius-lg, 18px);
+  margin: 24px 32px;
+  padding: 40px;
+  box-shadow: var(--shadow-md);
+}
+
+/* ====== Item Header ====== */
+.itemHeader {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.itemIcon {
+  width: 92px;
+  height: 92px;
+  border-radius: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.itemIconEmoji {
+  font-size: 44px;
+}
+
+.itemMeta {
+  flex: 1;
+}
+
+.itemName {
+  display: block;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--text-primary, #2f4f4f);
+}
+
+.itemDesc {
+  display: block;
+  font-size: 26px;
+  color: var(--text-secondary, #6f8484);
+  margin-top: 4px;
+}
+
+/* ====== Item Detail ====== */
+.itemDetail {
+  padding-top: 28px;
+  border-top: 2px solid var(--divider-color, #edf3f0);
+}
+
+.phaseBlock {
+  margin-bottom: 24px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.phaseWeekLabel {
+  display: block;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--primary-gradient-btn, #f08c00);
+  margin-bottom: 12px;
+}
+
+.phaseWeekLabelGap {
+  margin-top: 24px;
+}
+
+.taskList {
+  padding-left: 8px;
+}
+
+.taskItem {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 52px;
+}
+
+.taskDot {
+  font-size: 26px;
+  color: var(--text-regular, #496464);
+  flex-shrink: 0;
+}
+
+.taskText {
+  font-size: 26px;
+  color: var(--text-regular, #496464);
+  line-height: 52px;
+}
+
+.detailText {
+  font-size: 26px;
+  color: var(--text-regular, #496464);
+  line-height: 44px;
+}

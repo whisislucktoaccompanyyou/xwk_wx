@@ -1,0 +1,555 @@
+/* ====== Page Base ====== */
+.page {
+  min-height: 100vh;
+  background: #fffaf0;
+  padding: 0 20px 0;
+  box-sizing: border-box;
+  color: #2f4f4f;
+}
+
+.safeTop {
+  height: env(safe-area-inset-top, 0px);
+}
+
+.bottomSpacer {
+  height: 60px;
+}
+
+/* ====== Header Bar ====== */
+.headerBar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 0 16px;
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.brandName {
+  font-size: 36px;
+  font-weight: 700;
+  color: #2f4f4f;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.brandDivider {
+  width: 2px;
+  height: 28px;
+  background: rgba(47, 79, 79, 0.18);
+}
+
+.headerDept {
+  font-size: 22px;
+  font-weight: 600;
+  color: #647676;
+  background: rgba(47, 79, 79, 0.06);
+  border: 1px solid rgba(47, 79, 79, 0.1);
+  padding: 4px 16px;
+  border-radius: 999px;
+  line-height: 1.3;
+}
+
+.notiBtn {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid #dce9e4;
+}
+
+.notiDot {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #e76f51;
+  border: 3px solid #fff;
+}
+
+/* ====== User Card ====== */
+.userCard {
+  background: linear-gradient(165deg, #e8f3ed 0%, #eaf5ef 40%, #e5f0e9 100%);
+  border-radius: 40px;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 8px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+}
+
+.userCardMain {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 28px;
+}
+
+.userAvatar {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: #dce9e4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.userInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.userName {
+  font-size: 40px;
+  font-weight: 700;
+  color: #111827;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.userPhone {
+  font-size: 28px;
+  color: #6B7280;
+  display: block;
+}
+
+/* ====== Care Package ====== */
+.carePkgInner {
+  background: #F9FAFB;
+  border-radius: 28px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  border: 3px solid #E5E7EB;
+}
+
+.carePkgIcon {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  background: #F3F4F6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.carePkgText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.carePkgName {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.carePkgDesc {
+  font-size: 24px;
+  color: #9CA3AF;
+}
+
+.carePkgRight {
+  flex-shrink: 0;
+}
+
+.carePkgBadge {
+  font-size: 22px;
+  font-weight: 700;
+  padding: 6px 20px;
+  border-radius: 40px;
+  background: #F3F4F6;
+  color: #6B7280;
+  white-space: nowrap;
+}
+
+.carePkgBadgePro {
+  background: linear-gradient(90deg, #f59e0b, #f97316);
+  color: #fff;
+}
+
+.carePkgUpgrade {
+  font-size: 20px;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+/* ====== Stats Grid ====== */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.statItem {
+  background: #fff;
+  border-radius: 28px;
+  padding: 28px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+}
+
+.statIcon {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.statNum {
+  font-size: 40px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 22px;
+  color: #6B7280;
+  font-weight: 500;
+}
+
+/* ====== Recovery Entry ====== */
+.recoveryCard {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 28px;
+  padding: 28px 32px;
+  margin-top: 32px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+}
+
+.recoveryLeft {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  flex: 1;
+  min-width: 0;
+}
+
+.recoveryIcon {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  background: #FFFBEB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.recoveryText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.recoveryTitle {
+  font-size: 30px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.recoveryDesc {
+  font-size: 24px;
+  color: #9CA3AF;
+}
+
+/* ====== Medication Reminders ====== */
+.medSection {
+  margin-top: 32px;
+}
+
+.medHeader {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.medHeaderIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: #f08c00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(240, 140, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.medHeaderTitle {
+  flex: 1;
+  font-size: 36px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.medBadge {
+  font-size: 22px;
+  color: #f08c00;
+  background: rgba(240, 140, 0, 0.1);
+  border: 1px solid rgba(240, 140, 0, 0.15);
+  padding: 4px 20px;
+  border-radius: 40px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.medCard {
+  background: #ffffff;
+  border-radius: 32px;
+  padding: 32px;
+  border: 1px solid #f0f0f0;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+}
+
+.medList {
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.medItem {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 24px;
+  border: 1px solid rgba(240, 140, 0, 0.06);
+  box-shadow: 0 2px 6px rgba(240, 140, 0, 0.04);
+}
+
+.medItemLeft {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  flex: 1;
+  min-width: 0;
+}
+
+.medPillIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(240, 140, 0, 0.14), rgba(240, 140, 0, 0.08));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.medItemInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.medItemName {
+  font-size: 28px;
+  color: #1f2937;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.medItemTime {
+  font-size: 24px;
+  font-weight: 600;
+  color: #f08c00;
+}
+
+.medItemDel {
+  padding: 12px 16px;
+  border-radius: 16px;
+  flex-shrink: 0;
+}
+
+.medEmpty {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0 4px;
+}
+
+.medEmptyText {
+  font-size: 26px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.medForm {
+  margin-top: 20px;
+  border-top: 1px solid rgba(240, 140, 0, 0.08);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.medFormRow {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+}
+
+.medInputWrap {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 20px;
+  border: 1px solid rgba(240, 140, 0, 0.1);
+  overflow: hidden;
+}
+
+.medInput {
+  padding: 16px 20px;
+  font-size: 26px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.medTimeTrigger {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 0 24px;
+  min-width: 160px;
+  height: 72px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 20px;
+  border: 1px solid rgba(240, 140, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.medTimeLabel {
+  font-size: 26px;
+  font-weight: 500;
+  color: #C4C4C4;
+}
+
+.medTimeLabelActive {
+  color: #f08c00;
+  font-weight: 600;
+}
+
+.medAddBtn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 0;
+  border-radius: 20px;
+  background: #f08c00;
+  box-shadow: 0 6px 24px rgba(240, 140, 0, 0.2);
+}
+
+.medAddBtnText {
+  color: #fff;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+/* ====== Service Section ====== */
+.serviceSection {
+  margin-top: 48px;
+  background: #fff;
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.serviceItem {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 32px;
+}
+
+.serviceDivider {
+  height: 1px;
+  background: #F3F4F6;
+  margin: 0 32px;
+}
+
+.serviceLeft {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+}
+
+.serviceIcon {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.serviceText {
+  font-size: 30px;
+  font-weight: 500;
+  color: #374151;
+}
+
+/* ====== Logout ====== */
+.logoutBtn {
+  margin-top: 48px;
+  background: #fff;
+  border-radius: 28px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.logoutText {
+  font-size: 30px;
+  font-weight: 500;
+  color: #EF4444;
+}

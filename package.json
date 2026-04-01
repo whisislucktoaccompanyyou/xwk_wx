@@ -1,0 +1,56 @@
+{
+  "name": "xwk-wx",
+  "version": "1.0.0",
+  "private": true,
+  "description": "子安随访 - 肺结节患者全流程管理小程序",
+  "templateInfo": {
+    "name": "default",
+    "typescript": true,
+    "css": "sass"
+  },
+  "scripts": {
+    "build:weapp": "taro build --type weapp",
+    "build:h5": "taro build --type h5",
+    "build:weapp:test": "taro build --type weapp --mode test",
+    "build:h5:test": "taro build --type h5 --mode test",
+    "dev:weapp": "taro build --type weapp --watch",
+    "dev:h5": "taro build --type h5 --watch",
+    "dev:weapp:test": "taro build --type weapp --watch --mode test",
+    "dev:h5:test": "taro build --type h5 --watch --mode test"
+  },
+  "browserslist": [
+    "last 3 versions",
+    "Android >= 4.1",
+    "ios >= 8"
+  ],
+  "dependencies": {
+    "@nutui/icons-react-taro": "^3.0.2-cpp.3.beta.8",
+    "@nutui/nutui-react-taro": "^2.7.15",
+    "@tarojs/components": "4.1.11",
+    "@tarojs/helper": "4.1.11",
+    "@tarojs/plugin-framework-react": "4.1.11",
+    "@tarojs/plugin-platform-h5": "4.1.11",
+    "@tarojs/plugin-platform-weapp": "4.1.11",
+    "@tarojs/react": "^4.1.11",
+    "@tarojs/runtime": "4.1.11",
+    "@tarojs/shared": "4.1.11",
+    "@tarojs/taro": "4.1.11",
+    "@trtc/calls-uikit-react": "^4.4.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@babel/preset-react": "^7.28.5",
+    "@babel/preset-typescript": "^7.28.5",
+    "@babel/runtime": "^7.24.0",
+    "@pmmmwh/react-refresh-webpack-plugin": "^0.6.2",
+    "@tarojs/cli": "4.1.11",
+    "@tarojs/webpack5-runner": "4.1.11",
+    "@types/react": "^18.3.0",
+    "babel-preset-taro": "4.1.11",
+    "sass": "^1.80.0",
+    "typescript": "^5.6.0",
+    "webpack": "^5.90.0"
+  }
+}

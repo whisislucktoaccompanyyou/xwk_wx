@@ -1,0 +1,64 @@
+/* 与 frontend/src/styles/global.css + home 页 --home-* 对齐的设计令牌 */
+
+page {
+  /* 医疗暖色语义 */
+  --medical-primary: #e8f3ef;
+  --medical-secondary-bg: #fffaf0;
+  --medical-accent: #f08c00;
+  --medical-text: #2f4f4f;
+  --medical-text-soft: #647676;
+  --medical-danger: #e76f51;
+  --medical-primary-strong: #7aae9e;
+  --medical-accent-strong: #d98a4c;
+  --medical-danger-soft: #fbe3dc;
+  --medical-border: #dce9e4;
+  --medical-info-soft: #edf5f2;
+
+  /* 首页变量（与 .home-page 一致） */
+  --home-primary: #e8f3ef;
+  --home-secondary-bg: #fffaf0;
+  --home-accent: #f08c00;
+  --home-accent-strong: #b45309;
+  --home-text: #2f4f4f;
+  --home-text-soft: #647676;
+  --home-border: #dce9e4;
+  --home-danger: #e76f51;
+  --home-danger-soft: #fbe3dc;
+  --home-info-soft: #edf5f2;
+
+  /* 兼容 global 命名 */
+  --bg-page: var(--medical-secondary-bg);
+  --bg-white: #fffef9;
+  --bg-hover: #f7f2e9;
+  --text-primary: var(--medical-text);
+  --text-regular: #496464;
+  --text-secondary: #6f8484;
+  --text-placeholder: #a5b5b5;
+  --primary: #7aae9e;
+  --primary-dark: #5c9383;
+  --primary-light: var(--medical-primary);
+  --primary-gradient: linear-gradient(135deg, #cde4dc 0%, #e8f3ef 100%);
+  --primary-gradient-btn: #f08c00;
+  --success: var(--medical-accent-strong);
+  --success-light: #f9efe4;
+  --warning: var(--medical-accent);
+  --warning-light: #fdf3e8;
+  --danger: var(--medical-danger);
+  --danger-light: var(--medical-danger-soft);
+  --border-color: #e3ece8;
+  --divider-color: #edf3f0;
+  --shadow-sm: 0 1px 6px rgba(47, 79, 79, 0.05);
+  --shadow-md: 0 4px 14px rgba(47, 79, 79, 0.08);
+  --shadow-lg: 0 8px 24px rgba(47, 79, 79, 0.1);
+  --shadow-primary: 0 6px 20px rgba(240, 140, 0, 0.22);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-round: 999px;
+
+  /* 时间轴 */
+  --tl-done: #2e7d68;
+  --tl-active-ring: #f08c00;
+  --tl-muted: #9ca3af;
+}

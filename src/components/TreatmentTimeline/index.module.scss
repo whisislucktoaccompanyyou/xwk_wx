@@ -1,0 +1,196 @@
+/* 对齐 frontend home .timeline-section / .tl-* */
+
+.section {
+  margin-top: 8px;
+}
+
+.step {
+  display: flex;
+  flex-direction: row;
+  position: relative;
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 64px;
+  flex-shrink: 0;
+  padding-top: 4px;
+}
+
+.dot {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.dotInner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+.dotCheck {
+  font-size: 24px;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.spine {
+  flex: 1;
+  width: 4px;
+  min-height: 32px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  z-index: 1;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 24px;
+  padding-left: 12px;
+}
+
+.head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  border-radius: 24px;
+}
+
+.name {
+  flex: 1;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pill {
+  flex-shrink: 0;
+  padding: 6px 20px;
+  border-radius: 200px;
+}
+
+.pillText {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.chevron {
+  flex-shrink: 0;
+  font-size: 22px;
+  color: #9ca3af;
+}
+
+.summary {
+  margin: 8px 0 0 20px;
+  font-size: 26px;
+  line-height: 1.5;
+  color: #9ca3af;
+}
+
+.content {
+  padding: 16px 0 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* done */
+.stepDone {
+  .dot {
+    background: #2e7d68;
+    box-shadow: 0 4px 16px rgba(46, 125, 104, 0.25);
+  }
+  .spine {
+    background: #2e7d68;
+    opacity: 0.4;
+  }
+  .name {
+    color: #2e7d68;
+  }
+  .chevron {
+    color: #2e7d68;
+  }
+}
+
+.stepDone .pillDone {
+  color: #2e7d68;
+  background: rgba(46, 125, 104, 0.1);
+}
+
+.stepDone .pillText {
+  color: #2e7d68;
+}
+
+/* active */
+.stepActive {
+  .dot {
+    background: #fff;
+    border: 5px solid #f08c00;
+    box-shadow: 0 0 0 8px rgba(240, 140, 0, 0.12);
+  }
+  .dotInner {
+    background: #f08c00;
+  }
+  .name {
+    color: #f08c00;
+    font-weight: 700;
+  }
+  .chevron {
+    color: #f08c00;
+  }
+}
+
+.stepActive .pillActive {
+  background: #f08c00;
+}
+
+.stepActive .pillActive .pillText {
+  color: #fff;
+}
+
+/* future */
+.stepFuture {
+  .dot {
+    background: #fff;
+    border: 4px dashed #ccc;
+  }
+  .dotInner {
+    width: 12px;
+    height: 12px;
+    background: transparent;
+    border: 4px solid #ccc;
+  }
+  .name {
+    color: #9ca3af;
+    font-weight: 500;
+  }
+}
+
+.stepFuture .pillFuture {
+  background: rgba(156, 163, 175, 0.1);
+}
+
+.stepFuture .pillFuture .pillText {
+  color: #9ca3af;
+}
+
+.pillDone .pillText {
+  color: #2e7d68;
+}
+
+.pillActive .pillText {
+  color: #fff;
+}

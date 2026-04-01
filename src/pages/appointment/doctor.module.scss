@@ -1,0 +1,81 @@
+.page {
+  min-height: 100vh;
+  background: var(--medical-secondary-bg, #fffaf0);
+  padding: 32px;
+  box-sizing: border-box;
+}
+
+.head {
+  background: #fffef9;
+  border-radius: 28px;
+  padding: 40px 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 24px rgba(47, 79, 79, 0.06);
+  border: 1px solid #e3ece8;
+}
+
+.name {
+  font-size: 40px;
+  font-weight: 600;
+  color: var(--home-text, #2f4f4f);
+  margin-bottom: 12px;
+}
+
+.sub {
+  font-size: 28px;
+  color: #496464;
+  margin-bottom: 24px;
+}
+
+.desc {
+  font-size: 28px;
+  color: #496464;
+  line-height: 1.6;
+}
+
+.block {
+  background: #fffef9;
+  border-radius: 28px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  border: 1px solid #e3ece8;
+}
+
+.blockTitle {
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--home-text, #2f4f4f);
+}
+
+.scheduleRow {
+  font-size: 28px;
+  color: #496464;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf3f0;
+}
+
+.address {
+  font-size: 26px;
+  color: #6f8484;
+  line-height: 1.5;
+}
+
+.btn {
+  margin-top: 16px;
+  background: #f08c00;
+  color: #fff;
+  text-align: center;
+  padding: 28px;
+  border-radius: 20px;
+  font-size: 32px;
+  font-weight: 600;
+  box-shadow: 0 8px 28px rgba(240, 140, 0, 0.22);
+}
+
+.empty {
+  text-align: center;
+  color: #6f8484;
+  padding: 96px 32px;
+  font-size: 28px;
+}

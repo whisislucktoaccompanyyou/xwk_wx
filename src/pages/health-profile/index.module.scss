@@ -1,0 +1,477 @@
+/* 对齐 frontend views/home/index.vue 健康档案区域样式 */
+
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FFF7ED 0%, #FFFAF0 240px, #FFFAF0 100%);
+}
+
+.pageInner {
+  padding: 0 32px;
+  padding-bottom: calc(280px + env(safe-area-inset-bottom, 0px));
+}
+
+/* -- 头部欢迎区 -- */
+.welcome {
+  text-align: center;
+  padding: 60px 40px 48px;
+}
+
+.welcomeIcon {
+  width: 112px;
+  height: 112px;
+  border-radius: 36px;
+  background: #f08c00;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+  box-shadow: 0 16px 40px rgba(240, 140, 0, 0.3);
+}
+
+.welcomeIconGlyph {
+  font-size: 44px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.welcomeTitle {
+  display: block;
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--home-text, #2F4F4F);
+  margin-bottom: 16px;
+}
+
+.welcomeDesc {
+  display: block;
+  font-size: 26px;
+  color: #78716C;
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+.welcomeSteps {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.stepChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 24px;
+  border-radius: 40px;
+  background: rgba(240, 140, 0, 0.12);
+}
+
+.stepChipText {
+  font-size: 24px;
+  font-weight: 500;
+  color: #92400E;
+}
+
+/* -- 步骤卡片 -- */
+.card {
+  background: #fff;
+  border-radius: 36px;
+  margin-bottom: 32px;
+  box-shadow: 0 4px 24px rgba(47, 79, 79, 0.06);
+  overflow: hidden;
+}
+
+.cardHead {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  padding: 32px 36px 0;
+}
+
+.stepNum {
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  background: #f08c00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(240, 140, 0, 0.25);
+}
+
+.stepNumText {
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.cardHeadText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cardTitle {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--home-text, #2F4F4F);
+}
+
+.cardSubtitle {
+  font-size: 24px;
+  color: #94A3B8;
+}
+
+.cardBody {
+  padding: 28px 36px 36px;
+}
+
+/* -- 表单行 -- */
+.formRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 24px 0;
+}
+
+.formLabel {
+  font-size: 28px;
+  color: #64748B;
+  width: 112px;
+  flex-shrink: 0;
+}
+
+.formInput {
+  flex: 1;
+  font-size: 28px;
+  color: var(--home-text, #2F4F4F);
+}
+
+.placeholder {
+  color: #B0B8C9;
+}
+
+.formValue {
+  flex: 1;
+  font-size: 28px;
+  color: var(--home-text, #2F4F4F);
+}
+
+.formValueBold {
+  flex: 1;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--home-text, #2F4F4F);
+}
+
+.formPlaceholder {
+  flex: 1;
+  font-size: 28px;
+  color: #B0B8C9;
+}
+
+.formArrow {
+  font-size: 36px;
+  color: #C4C4C4;
+  margin-left: 8px;
+  font-weight: 300;
+}
+
+.formDivider {
+  height: 1px;
+  background: #F1F5F9;
+}
+
+/* -- 身高体重 -- */
+.metricsRow {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  padding: 8px 0;
+}
+
+.metricItem {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 24px 0;
+}
+
+.metricLabel {
+  font-size: 28px;
+  color: #64748B;
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.metricInput {
+  flex: 1;
+  font-size: 28px;
+  color: var(--home-text, #2F4F4F);
+  text-align: right;
+}
+
+.metricUnit {
+  font-size: 26px;
+  color: #94A3B8;
+  font-weight: 500;
+  margin-left: 4px;
+  flex-shrink: 0;
+}
+
+/* -- 与患者关系 -- */
+.relationField {
+  padding-top: 28px;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--home-text, #2F4F4F);
+  margin-bottom: 20px;
+}
+
+.relationOptions {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+}
+
+.relationCard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 0 28px;
+  border-radius: 28px;
+  border: 4px solid #E5E7EB;
+  position: relative;
+}
+
+.relationCardActive {
+  border-color: var(--home-accent, #f08c00);
+  background: linear-gradient(135deg, #FFF7ED, #FFF1E3);
+}
+
+.relationIconWrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #F1F5F9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.relationCardActive .relationIconWrap {
+  background: rgba(240, 140, 0, 0.15);
+}
+
+.relationGlyph {
+  font-size: 28px;
+  font-weight: 700;
+  color: #94A3B8;
+}
+
+.relationCardActive .relationGlyph {
+  color: #D97706;
+}
+
+.relationText {
+  font-size: 26px;
+  font-weight: 600;
+  color: #6B7280;
+}
+
+.relationCardActive .relationText {
+  color: #92400E;
+}
+
+.relationCheck {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--home-accent, #f08c00);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkMark {
+  font-size: 20px;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* -- 病史字段组 -- */
+.fieldGroup {
+  border-radius: 28px;
+  padding: 28px 28px 32px;
+  margin-bottom: 28px;
+  border-left: 6px solid transparent;
+}
+
+.fieldGroup:last-child {
+  margin-bottom: 0;
+}
+
+.fieldGroupWarm {
+  background: #FFFBF5;
+  border-left-color: #f08c00;
+  border-top: 2px solid #FDE8D0;
+  border-right: 2px solid #FDE8D0;
+  border-bottom: 2px solid #FDE8D0;
+}
+
+.fieldGroupBlue {
+  background: #F8FAFF;
+  border-left-color: #60A5FA;
+  border-top: 2px solid #DBEAFE;
+  border-right: 2px solid #DBEAFE;
+  border-bottom: 2px solid #DBEAFE;
+}
+
+.fieldGroupGreen {
+  background: #F6FDF9;
+  border-left-color: #34D399;
+  border-top: 2px solid #D1FAE5;
+  border-right: 2px solid #D1FAE5;
+  border-bottom: 2px solid #D1FAE5;
+}
+
+.fieldGroupHead {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.fieldGroupHead .fieldLabel {
+  margin-bottom: 0;
+}
+
+.fieldGroupDot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dotWarm { background: #f08c00; }
+.dotBlue { background: #60A5FA; }
+.dotGreen { background: #34D399; }
+
+/* -- 标签网格 -- */
+.tagGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  border-radius: 44px;
+  font-weight: 500;
+  background: #EEF0F4;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.tag:active {
+  opacity: 0.85;
+}
+
+.tagActive {
+  background: #f08c00;
+  box-shadow: 0 6px 20px rgba(240, 140, 0, 0.3);
+}
+
+.tagCheck {
+  font-size: 22px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.tagLabel {
+  font-size: 26px;
+  color: #475569;
+}
+
+.tagActive .tagLabel {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* -- 文本输入 -- */
+.textInput {
+  width: 100%;
+  background: #fff;
+  border: 2px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 20px 24px;
+  font-size: 26px;
+  color: #475569;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.textInputPh {
+  color: #B0B8C9;
+}
+
+/* -- 固定底栏 -- */
+.bottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 210;
+  padding: 20px 32px calc(24px + env(safe-area-inset-bottom, 0px));
+  background: rgba(255, 250, 240, 0.85);
+  backdrop-filter: blur(16px);
+}
+
+.bottomHint {
+  display: block;
+  text-align: center;
+  font-size: 22px;
+  color: #B0926A;
+  margin-bottom: 16px;
+}
+
+.saveBtn {
+  height: 100px;
+  border-radius: 28px;
+  background: #f08c00;
+  box-shadow: 0 12px 40px rgba(240, 140, 0, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.saveBtn:active {
+  opacity: 0.9;
+}
+
+.saveBtnLoading {
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.saveBtnText {
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 4px;
+}

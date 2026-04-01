@@ -1,0 +1,383 @@
+$accent: #7aae9e;
+$accent-dark: #5c9383;
+$warm: #d98a4c;
+$paper: #fffef9;
+$bg-warm: #fffaf0;
+$text-primary: #2f4f4f;
+$text-secondary: #496464;
+$text-placeholder: #9ca3af;
+$danger: #e76f51;
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  background: transparent;
+}
+
+.safeTop {
+  height: env(safe-area-inset-top, 0px);
+}
+
+.navBar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88px;
+  padding: 0 24px;
+  background: rgba($paper, 0.82);
+}
+
+.navBackBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 16px;
+  min-width: 120px;
+
+  &:active {
+    background: rgba($accent, 0.12);
+  }
+}
+
+.navArrow {
+  width: 16px;
+  height: 16px;
+  border-left: 4px solid $accent;
+  border-bottom: 4px solid $accent;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.navBackText {
+  font-size: 26px;
+  color: $accent;
+  font-weight: 500;
+}
+
+.navTitle {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 34px;
+  font-weight: 600;
+  color: $text-primary;
+  letter-spacing: 0.02em;
+}
+
+.navRight {
+  min-width: 120px;
+}
+
+.bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 120% 80% at 100% -20%, rgba($accent, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse 90% 60% at -10% 30%, rgba(244, 162, 97, 0.12) 0%, transparent 50%),
+    linear-gradient(165deg, #fff8f0 0%, $bg-warm 45%, #f4f9f6 100%);
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  margin: 16px 32px 0;
+  padding: 40px 40px 36px;
+  border-radius: 32px;
+  background: linear-gradient(135deg, rgba($paper, 0.95) 0%, rgba(237, 245, 242, 0.92) 100%);
+  border: 2px solid rgba($accent, 0.2);
+  box-shadow: 0 8px 40px rgba(47, 79, 79, 0.08);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.heroKicker {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: $text-placeholder;
+  margin-bottom: 8px;
+}
+
+.heroTitle {
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: $text-primary;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.heroMetaQuiet {
+  font-size: 26px;
+  color: $text-secondary;
+  opacity: 0.9;
+}
+
+.heroMetaUnread {
+  font-size: 26px;
+  color: $warm;
+  font-weight: 600;
+}
+
+.heroMetaClear {
+  font-size: 26px;
+  color: $text-secondary;
+}
+
+.markAllBtn {
+  flex-shrink: 0;
+  margin-top: 8px;
+  padding: 16px 28px;
+  background: linear-gradient(135deg, $accent, $accent-dark);
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba($accent, 0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.markAllDisabled {
+  opacity: 0.55;
+}
+
+.markAllText {
+  font-size: 24px;
+  font-weight: 600;
+  color: $paper;
+}
+
+.tabsWrap {
+  position: relative;
+  z-index: 1;
+  padding: 28px 32px 16px;
+}
+
+.tabs {
+  display: flex;
+  gap: 16px;
+  padding: 8px;
+  background: rgba($paper, 0.75);
+  border-radius: 24px;
+  border: 2px solid rgba(47, 79, 79, 0.06);
+  box-shadow: 0 2px 12px rgba(47, 79, 79, 0.04);
+}
+
+.tab {
+  flex: 1;
+  padding: 20px 16px;
+  border-radius: 16px;
+  text-align: center;
+  transition: background 0.2s, transform 0.15s;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.tabActive {
+  background: linear-gradient(180deg, $paper 0%, #edf5f2 100%);
+  box-shadow: 0 2px 12px rgba(47, 79, 79, 0.05);
+}
+
+.tabLabel {
+  font-size: 26px;
+  font-weight: 600;
+  color: $text-secondary;
+}
+
+.tabLabelActive {
+  color: $text-primary;
+}
+
+.list {
+  position: relative;
+  z-index: 1;
+  padding: 16px 32px 96px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  background: $paper;
+  border-radius: 24px;
+  border: 2px solid rgba(47, 79, 79, 0.06);
+  box-shadow: 0 4px 24px rgba(47, 79, 79, 0.06);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &:active {
+    transform: scale(0.992);
+  }
+}
+
+.cardUnread {
+  border-left: 6px solid $accent;
+  padding-left: 28px;
+}
+
+.cardGlow {
+  position: absolute;
+  top: -80px;
+  right: -40px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba($accent, 0.10) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.iconBox {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba($accent, 0.15);
+}
+
+.unreadDot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: $danger;
+  box-shadow: 0 0 0 4px $paper;
+  z-index: 2;
+}
+
+.cardBody {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+}
+
+.titleLead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  flex: 1;
+}
+
+.cardTitle {
+  flex: 1;
+  min-width: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: $text-primary;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.senderPill {
+  flex-shrink: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: $accent-dark;
+  background: rgba($accent, 0.14);
+  padding: 4px 16px;
+  border-radius: 999px;
+  line-height: 1.35;
+}
+
+.cardTime {
+  flex-shrink: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: $text-placeholder;
+  white-space: nowrap;
+}
+
+.cardPreview {
+  font-size: 28px;
+  line-height: 1.55;
+  color: $text-secondary;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.empty {
+  text-align: center;
+  padding: 96px 48px 64px;
+}
+
+.emptyIconWrap {
+  width: 144px;
+  height: 144px;
+  margin: 0 auto 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba($accent, 0.1);
+}
+
+.emptyTitle {
+  font-size: 32px;
+  font-weight: 700;
+  color: $text-primary;
+  margin-bottom: 16px;
+}
+
+.emptyDesc {
+  font-size: 26px;
+  color: $text-secondary;
+  line-height: 1.5;
+}
+
+.loadingWrap,
+.finishedWrap {
+  text-align: center;
+  padding: 32px 0;
+}
+
+.loadingText,
+.finishedText {
+  font-size: 26px;
+  color: $text-placeholder;
+}

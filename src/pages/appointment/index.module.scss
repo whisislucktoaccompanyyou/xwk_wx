@@ -1,0 +1,231 @@
+.page {
+  --cp-ink: #2c3e36;
+  --cp-ink-soft: #4a5d55;
+  --cp-muted: #8a9a94;
+  --cp-teal: #2e7d68;
+  --cp-amber: #d17a2a;
+  --cp-radius: 16px;
+  position: relative;
+  min-height: 100vh;
+  color: var(--cp-ink);
+  background: #fffaf0;
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+.pageBg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(180deg, #fffaf0 0%, #fff5e6 40%, #fffaf0 100%);
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 18px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header {
+  text-align: center;
+  padding: 12px 0 4px;
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--cp-ink);
+  letter-spacing: 0.02em;
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--cp-radius);
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.cardIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--cp-amber);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(209, 122, 42, 0.12);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--cp-ink);
+}
+
+.diagBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.diagField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.diagLabel {
+  font-size: 13px;
+  color: var(--cp-muted);
+}
+
+.diagValue {
+  font-size: 15px;
+  color: var(--cp-ink-soft);
+  line-height: 1.5;
+}
+
+.conclusionToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 8px 0;
+  font-size: 14px;
+  color: var(--cp-teal);
+}
+
+.conclusionBlock {
+  margin-bottom: 8px;
+}
+
+.conclusionText {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--cp-ink-soft);
+  margin: 0;
+}
+
+.conclusionEmpty {
+  text-align: center;
+  padding: 24px 12px;
+  color: var(--cp-muted);
+  font-size: 14px;
+}
+
+.pathSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.pathStep {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.pathMarker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 28px;
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #e8ede9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #fff;
+}
+
+.dotDone {
+  background: var(--cp-teal);
+}
+
+.dotActive {
+  background: var(--cp-amber);
+  box-shadow: 0 0 0 3px rgba(209, 122, 42, 0.25);
+}
+
+.dotFuture {
+  background: #dce5e1;
+}
+
+.spine {
+  flex: 1;
+  width: 2px;
+  min-height: 12px;
+  background: #e0e8e4;
+  margin: 2px 0;
+}
+
+.spineDone {
+  background: rgba(46, 125, 104, 0.45);
+}
+
+.pathCard {
+  flex: 1;
+  padding: 10px 0 16px;
+  min-width: 0;
+}
+
+.pathTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pathName {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cp-ink);
+}
+
+.pill {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #edf5f2;
+  color: var(--cp-teal);
+}
+
+.pathDate {
+  font-size: 12px;
+  color: var(--cp-muted);
+  margin-top: 4px;
+}
+
+.pathStepSub {
+  padding-left: 12px;
+}
+
+.foot {
+  text-align: center;
+  padding: 16px 12px 32px;
+  font-size: 12px;
+  color: var(--cp-muted);
+  line-height: 1.5;
+}

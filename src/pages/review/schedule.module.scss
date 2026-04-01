@@ -1,0 +1,234 @@
+/* 严格复刻原项目 review/schedule.vue 样式 */
+.page {
+  min-height: 100vh;
+  background: var(--bg-page, #fffaf0);
+}
+
+/* ====== Nav Bar (= original van-nav-bar) ====== */
+.navBar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  height: 96px;
+  padding: 0 32px;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--bg-white, #fffef9);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.03);
+}
+
+.navBarBack {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.navBarTitle {
+  flex: 1;
+  text-align: center;
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--text-primary, #2f4f4f);
+}
+
+.navBarPlaceholder {
+  width: 64px;
+  flex-shrink: 0;
+}
+
+.reviewContent {
+  padding: 24px 32px 40px;
+}
+
+.reviewCard {
+  background: var(--bg-white, #fffef9);
+  border-radius: var(--radius-xl, 22px);
+  margin: 0 0 28px;
+  padding: 40px;
+  box-shadow: var(--shadow-md);
+}
+
+/* ====== Header ====== */
+.reviewHeader {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.reviewType {
+  padding: 8px 28px;
+  border-radius: var(--radius-sm, 10px);
+}
+
+.reviewTypeText {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.reviewType_1_month {
+  background: var(--primary-light, #e8f3ef);
+}
+
+.reviewTypeText_1_month {
+  color: var(--primary, #7aae9e);
+}
+
+.reviewType_3_month {
+  background: var(--success-light, #f9efe4);
+}
+
+.reviewTypeText_3_month {
+  color: var(--success, #d98a4c);
+}
+
+.reviewType_6_month {
+  background: var(--warning-light, #fdf3e8);
+}
+
+.reviewTypeText_6_month {
+  color: var(--warning, #f08c00);
+}
+
+/* ====== Status Tag ====== */
+.statusTag {
+  display: flex;
+  align-items: center;
+  padding: 4px 20px;
+  border-radius: 999px;
+}
+
+.statusTagText {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 1px;
+}
+
+.statusTag_pending {
+  background: var(--warning-light, #fdf3e8);
+}
+
+.statusTagText_pending {
+  color: var(--warning, #f08c00);
+}
+
+.statusTag_confirmed {
+  background: var(--primary-light, #e8f3ef);
+}
+
+.statusTagText_confirmed {
+  color: var(--primary, #7aae9e);
+}
+
+.statusTag_completed {
+  background: var(--success-light, #f9efe4);
+}
+
+.statusTagText_completed {
+  color: var(--success, #d98a4c);
+}
+
+/* ====== Info Rows ====== */
+.reviewInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.infoRow {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.5;
+}
+
+.infoRowText {
+  font-size: 26px;
+  color: var(--text-regular, #496464);
+  line-height: 40px;
+  flex: 1;
+}
+
+/* ====== Collapse ====== */
+.collapseHeader {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-top: 2px solid var(--divider-color, #edf3f0);
+}
+
+.collapseTitle {
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--text-primary, #2f4f4f);
+}
+
+/* ====== Flow Steps ====== */
+.flowSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 8px 0 16px;
+}
+
+.flowStep {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.stepNum {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--primary-gradient-btn, #f08c00);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(240, 140, 0, 0.2);
+}
+
+.stepNumText {
+  font-size: 24px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.stepText {
+  font-size: 26px;
+  color: var(--text-primary, #2f4f4f);
+  line-height: 48px;
+}
+
+/* ====== Guide Button ====== */
+.btnGuide {
+  margin-top: 24px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: var(--primary-gradient-btn, #f08c00);
+  box-shadow: var(--shadow-primary, 0 6px 20px rgba(240, 140, 0, 0.22));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnGuideText {
+  font-size: 26px;
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: 1px;
+}

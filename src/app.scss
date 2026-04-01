@@ -1,0 +1,250 @@
+@use './styles/tokens.scss' as *;
+
+/* H5：全宽铺满，避免 #app 限宽时两侧露白/与内容色差 */
+html,
+body {
+  margin: 0;
+  background: #fffaf0;
+  min-height: 100%;
+  color-scheme: light;
+}
+
+input,
+textarea {
+  background-color: #fff;
+  color: inherit;
+  color-scheme: light;
+}
+
+#app {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+  background: #fffaf0;
+}
+
+/* #ifdef h5 */
+/* 与 Taro TabBar 布局链一致，便于子页面用 height:100% 填满「视口 - 底栏」区域 */
+html,
+body,
+#app {
+  height: 100%;
+}
+
+#app {
+  min-height: 0;
+}
+
+/*
+ * Tab 区：用 flex + 面板内绝对铺满，保证 .taro_page 成为唯一滚动层。
+ * 仅 max-height:100vh 时，若高度链断裂会出现「内容被 panel overflow:hidden 裁切且无滚动条」。
+ */
+.taro-tabbar__container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.taro-tabbar__panel {
+  flex: 1 1 0%;
+  min-height: 0;
+  position: relative;
+  overflow: hidden !important;
+}
+
+/* NutUI Popup/Calendar 弹出层：覆盖 TabBar（z-index:500）+ 底部留出 TabBar 高度 */
+.nut-overlay {
+  z-index: 5000 !important;
+}
+.nut-popup {
+  z-index: 5001 !important;
+}
+.nut-popup.nut-popup-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 110px) !important;
+}
+/* Calendar popup 内置 Popup 同理 */
+.nut-calendar.nut-popup.nut-popup-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 110px) !important;
+}
+
+/* NutUI Calendar 主题色覆盖：红 → 橙，与项目整体暖色调一致 */
+.nut-calendar {
+  --nutui-color-primary: #f08c00;
+  --nutui-color-primary-stop-1: #f59e0b;
+  --nutui-color-primary-stop-2: #f08c00;
+  --nutui-color-primary-light: #fdf3e8;
+  --nutui-calendar-active-background-color: #f08c00;
+  --nutui-calendar-choose-color: #f08c00;
+  --nutui-calendar-choose-background-color: #fdf3e8;
+}
+
+.taro-tabbar__panel > .taro_page.taro_tabbar_page {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  max-height: none !important;
+  height: auto !important;
+  box-sizing: border-box;
+  background: #fffaf0;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(47, 79, 79, 0.35) transparent;
+}
+
+.taro-tabbar__panel > .taro_page.taro_tabbar_page::-webkit-scrollbar {
+  width: 8px;
+}
+
+.taro-tabbar__panel > .taro_page.taro_tabbar_page::-webkit-scrollbar-thumb {
+  background: rgba(47, 79, 79, 0.35);
+  border-radius: 4px;
+}
+
+.taro-tabbar__panel > .taro_page.taro_tabbar_page::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 非 Tab 页仍用动态视口限制高度 */
+.taro_page:not(.taro_tabbar_page) {
+  max-height: 100dvh !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.taro_page:not(.taro_tabbar_page)::-webkit-scrollbar {
+  display: none;
+}
+
+/* Taro H5 Image aspectFit: 补充水平居中 + 容器定位上下文 */
+taro-image-core {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+taro-image-core > img.taro-img__mode-aspectfit {
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+/* #endif */
+
+page {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: var(--medical-secondary-bg);
+  color: var(--medical-text);
+  font-size: 28px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* #ifdef h5 */
+/* H5 无小程序 page 节点，补一层默认字号/行高，随 html rem 缩放 */
+body {
+  font-size: 28px;
+  line-height: 1.55;
+}
+/* #endif */
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 跨页卡片（阶段 2 复用） */
+.section-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  margin: 24px 32px;
+  padding: 40px;
+  box-shadow: var(--shadow-md);
+}
+
+.section-title {
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.section-title::before {
+  content: '';
+  width: 8px;
+  height: 36px;
+  background: var(--primary-gradient-btn);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* 状态标签 */
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 20px;
+  border-radius: var(--radius-round);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 1px;
+}
+
+.status-tag--pending {
+  background: var(--warning-light);
+  color: var(--warning);
+}
+
+.status-tag--confirmed {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.status-tag--completed {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.status-tag--cancelled {
+  background: #f5f5f5;
+  color: var(--text-secondary);
+}
+
+.status-tag--in_progress,
+.status-tag--notified {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+/* 渐变文字 */
+.gradient-text {
+  background: var(--primary-gradient-btn);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 交互卡片 */
+.interactive-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.interactive-card:active {
+  transform: scale(0.98);
+  box-shadow: var(--shadow-sm);
+}

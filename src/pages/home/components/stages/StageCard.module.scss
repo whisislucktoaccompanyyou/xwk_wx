@@ -1,0 +1,458 @@
+/* 医疗暖色卡片，对齐 frontend --home-* 与 .upload-report-card */
+
+.card {
+  background: #fff;
+  border-radius: 36px;
+  padding: 40px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 24px rgba(47, 79, 79, 0.08);
+}
+
+.cardTitle {
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--home-text, #2f4f4f);
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+.cardDesc {
+  font-size: 28px;
+  color: #9ca3af;
+  line-height: 1.6;
+}
+
+.actionBtn {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88px;
+  border-radius: 44px;
+  background: #f08c00;
+  box-shadow: 0 6px 24px rgba(240, 140, 0, 0.25);
+}
+
+.actionBtn:active {
+  opacity: 0.92;
+  transform: scale(0.98);
+}
+
+.actionBtnText {
+  color: #fff;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.disabledBtn {
+  background: #d1d5db;
+  box-shadow: none;
+}
+
+.actionBtnSecondary {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  border-radius: 40px;
+  background: #fff;
+  border: 2px solid #f08c00;
+}
+
+.actionBtnSecondary:active {
+  opacity: 0.92;
+}
+
+.actionBtnSecondaryText {
+  color: #f08c00;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.chemoBarWrap {
+  margin-top: 16px;
+  background: #edf5f2;
+  border-radius: 8px;
+  height: 20px;
+  overflow: hidden;
+}
+
+.chemoBarFill {
+  height: 100%;
+  background: #f08c00;
+  border-radius: 8px;
+}
+
+.chemoPercentHint {
+  font-size: 26px;
+  color: #999;
+  margin-top: 8px;
+}
+
+.subChipRow {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.subChip {
+  padding: 8px 20px;
+  border-radius: 20px;
+  background: #edf5f2;
+  flex-shrink: 0;
+}
+
+.subChipOn {
+  background: #f08c00;
+}
+
+.subChipText {
+  font-size: 24px;
+  color: #666;
+}
+
+.subChipTextOn {
+  font-size: 24px;
+  color: #fff;
+}
+
+.goalLine {
+  font-size: 24px;
+  color: #f08c00;
+  margin-top: 12px;
+}
+
+/* 已不再用整块遮罩挡住功能卡片，保留类名以免旧引用报错 */
+.lockedOverlay {
+  position: relative;
+}
+
+.previewHint {
+  margin-bottom: 16px;
+  padding: 16px 20px;
+  background: #f8faf9;
+  border-radius: 16px;
+  border: 1px solid #e3ece8;
+}
+
+.previewHintText {
+  font-size: 28px;
+  color: #6f8484;
+  line-height: 1.55;
+}
+
+.lockedBadge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 16px;
+  padding: 8px 24px;
+  z-index: 2;
+}
+
+.lockedText {
+  font-size: 22px;
+  color: #fff;
+}
+
+.taskList {
+  margin-top: 24px;
+}
+
+.taskItem {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.taskDot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  margin-right: 16px;
+  flex-shrink: 0;
+}
+
+.taskName {
+  font-size: 28px;
+  color: #333;
+  flex: 1;
+}
+
+.taskStatus {
+  font-size: 22px;
+  padding: 4px 12px;
+  border-radius: 8px;
+}
+
+.infoRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 16px 0;
+}
+
+.infoLabel {
+  font-size: 28px;
+  color: #999;
+  width: 220px;
+  flex-shrink: 0;
+}
+
+.infoValue {
+  font-size: 28px;
+  color: #333;
+  flex: 1;
+}
+
+/* ===== 上传检查报告卡（对齐 .upload-report-card） ===== */
+.uploadCard {
+  background: #fff;
+  border-radius: 36px;
+  padding: 40px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 24px rgba(47, 79, 79, 0.08);
+}
+
+.uploadCard:active {
+  transform: scale(0.985);
+  opacity: 0.98;
+}
+
+.uploadTop {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 28px;
+  margin-bottom: 36px;
+}
+
+.uploadCheck {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 4px solid #d4d4d4;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.uploadCheckDone {
+  background: #f08c00;
+  border-color: #f08c00;
+  box-shadow: 0 4px 16px rgba(240, 140, 0, 0.3);
+}
+
+.checkMark {
+  color: #fff;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.uploadBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.uploadTitle {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--home-text, #2f4f4f);
+  line-height: 1.4;
+}
+
+.uploadDesc {
+  font-size: 26px;
+  color: #9ca3af;
+  line-height: 1.4;
+}
+
+.uploadBottom {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.uploadTag {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  color: #9ca3af;
+  padding: 8px 20px;
+  border-radius: 40px;
+  border: 1px solid #e5e7eb;
+  background: #fafafa;
+}
+
+.uploadBtn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 40px;
+  border-radius: 44px;
+  background: #f08c00;
+  box-shadow: 0 6px 24px rgba(240, 140, 0, 0.25);
+}
+
+.uploadBtnText {
+  color: #fff;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+/* ===== 预约状态 ===== */
+.actionBtnDisabled {
+  background: #d1d5db;
+  box-shadow: none;
+}
+
+.hintRow {
+  margin-top: 16px;
+  padding: 20px 24px;
+  background: #fdf3e8;
+  border-radius: 16px;
+}
+
+.hintText {
+  font-size: 24px;
+  color: #b45309;
+  line-height: 1.5;
+}
+
+.doctorList {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.doctorItem {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  background: #edf5f2;
+  border-radius: 24px;
+  border: 2px solid transparent;
+}
+
+.doctorItemActive {
+  border-color: #f08c00;
+  background: #fdf3e8;
+}
+
+.doctorName {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--home-text, #2f4f4f);
+}
+
+.doctorTitle {
+  font-size: 24px;
+  color: #6f8484;
+}
+
+.statusBadge {
+  display: inline-flex;
+  padding: 8px 20px;
+  background: #edf5f2;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.statusBadgeText {
+  font-size: 24px;
+  color: #2e7d68;
+  font-weight: 600;
+}
+
+.progressRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 32px;
+  padding: 0 16px;
+}
+
+.progressDot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e3ece8;
+  flex-shrink: 0;
+}
+
+.progressDone {
+  background: #2e7d68;
+}
+
+.progressActive {
+  background: #f08c00;
+  box-shadow: 0 0 0 6px rgba(240, 140, 0, 0.2);
+}
+
+.progressLine {
+  flex: 1;
+  height: 4px;
+  background: #e3ece8;
+}
+
+.progressLineDone {
+  background: #2e7d68;
+}
+
+.progressLabels {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 0 4px;
+}
+
+.progressLabel {
+  font-size: 22px;
+  color: #9ca3af;
+}
+
+.progressLabelActive {
+  font-size: 22px;
+  color: #f08c00;
+  font-weight: 600;
+}
+
+.timeShowcase {
+  margin-top: 24px;
+  padding: 32px;
+  background: linear-gradient(135deg, #f08c00, #d98a4c);
+  border-radius: 24px;
+  text-align: center;
+}
+
+.timeLabel {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.85);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.timeValue {
+  font-size: 36px;
+  font-weight: 700;
+  color: #fff;
+}
