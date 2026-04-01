@@ -176,6 +176,7 @@ export const sampleArticleContent = `本文将为您详细介绍相关知识，�
 
 export const statusMap: Record<string, { text: string; color: string }> = {
   pending: { text: '待确认', color: '#faad14' },
+  scheduled: { text: '已安排', color: '#f08c00' },
   confirmed: { text: '已确认', color: '#2e7d68' },
   notified: { text: '已通知', color: '#b45309' },
   in_progress: { text: '进行中', color: '#f08c00' },

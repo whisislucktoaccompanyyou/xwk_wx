@@ -5,7 +5,7 @@ import { useUserStore } from '@/store/user'
 import { listMyAppointments } from '@/api/appointment'
 import { getStageRecords } from '@/api/record'
 import { getUnreadNotificationCount, parseUnreadCount } from '@/api/notification'
-import { resolveEffectiveTier } from '@/utils/entitlements'
+import { resolveEffectiveTier, getEntitlementAction, ACTION_VIDEO, ACTION_IN_PERSON } from '@/utils/entitlements'
 import { ENTITLEMENT_TIER_LABELS } from '@/constants/entitlementsCompare'
 import type { EntitlementTierKey } from '@/constants/entitlementsCompare'
 import SvgIcon from '@/components/SvgIcon'
@@ -67,6 +67,38 @@ export default function ProfilePage() {
     }
     return map[entitlementTier] || '点击查看权益详情'
   }, [entitlementTier])
+
+  /** 格式化到期日期，仅显示年月日 */
+  const formatExpireDate = useCallback((iso: string | null | undefined): string => {
+    if (!iso) return ''
+    try {
+      return new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso))
+    } catch { return '' }
+  }, [])
+
+  /** 格式化剩余次数，遵循后端规则 */
+  const formatQuota = useCallback((
+    isUnlimited: boolean | undefined,
+    remaining: number | null | undefined,
+    total: number | null | undefined,
+  ): string => {
+    if (isUnlimited) return '不限'
+    if (remaining == null || total == null) return '不限'
+    return `${remaining} / ${total}`
+  }, [])
+
+  const videoAction = useMemo(
+    () => getEntitlementAction(userInfo?.entitlementActions, ACTION_VIDEO),
+    [userInfo?.entitlementActions],
+  )
+  const inPersonAction = useMemo(
+    () => getEntitlementAction(userInfo?.entitlementActions, ACTION_IN_PERSON),
+    [userInfo?.entitlementActions],
+  )
+  const aiAction = useMemo(
+    () => getEntitlementAction(userInfo?.entitlementActions, 'report_ai_analysis'),
+    [userInfo?.entitlementActions],
+  )
 
   const [medReminders, setMedReminders] = useState<MedReminder[]>(loadMedReminders)
   const [newMedName, setNewMedName] = useState('')
@@ -232,6 +264,82 @@ export default function ProfilePage() {
           </View>
         </View>
       </View>
+
+      {/* Entitlement Services Detail */}
+      {userInfo?.entitlementActions && userInfo.entitlementActions.length > 0 && (
+        <View className={styles.entitlementSection}>
+          <View className={styles.entitlementHeader}>
+            <View className={styles.entitlementHeaderIcon}>
+              <SvgIcon name='shield' size={16} color='#fff' />
+            </View>
+            <Text className={styles.entitlementHeaderTitle}>我的权益</Text>
+            {userInfo.entitlementExpiresAt && !userInfo.entitlementIsDefaultFree && (
+              <Text className={styles.entitlementExpire}>
+                到期：{formatExpireDate(userInfo.entitlementExpiresAt)}
+              </Text>
+            )}
+          </View>
+          <View className={styles.entitlementCard}>
+            {videoAction && (
+              <View className={styles.entitlementRow}>
+                <View className={styles.entitlementRowLeft}>
+                  <View className={styles.entitlementDot} style={{ background: '#4F6EF7' }} />
+                  <Text className={styles.entitlementRowLabel}>视频问诊</Text>
+                  {videoAction.status && videoAction.status !== 'active' && (
+                    <Text className={styles.entitlementStatusTag}>
+                      {videoAction.status === 'frozen' ? '已冻结' : '已过期'}
+                    </Text>
+                  )}
+                </View>
+                <Text className={styles.entitlementRowValue}>
+                  {formatQuota(videoAction.is_unlimited, videoAction.remaining_quota, videoAction.total_quota)}
+                  {!videoAction.is_unlimited && videoAction.total_quota != null && (
+                    <Text className={styles.entitlementRowUnit}> 次可用</Text>
+                  )}
+                </Text>
+              </View>
+            )}
+            {inPersonAction && (
+              <View className={styles.entitlementRow}>
+                <View className={styles.entitlementRowLeft}>
+                  <View className={styles.entitlementDot} style={{ background: '#10B981' }} />
+                  <Text className={styles.entitlementRowLabel}>面诊预约</Text>
+                  {inPersonAction.status && inPersonAction.status !== 'active' && (
+                    <Text className={styles.entitlementStatusTag}>
+                      {inPersonAction.status === 'frozen' ? '已冻结' : '已过期'}
+                    </Text>
+                  )}
+                </View>
+                <Text className={styles.entitlementRowValue}>
+                  {formatQuota(inPersonAction.is_unlimited, inPersonAction.remaining_quota, inPersonAction.total_quota)}
+                  {!inPersonAction.is_unlimited && inPersonAction.total_quota != null && (
+                    <Text className={styles.entitlementRowUnit}> 次可用</Text>
+                  )}
+                </Text>
+              </View>
+            )}
+            {aiAction && (
+              <View className={styles.entitlementRow}>
+                <View className={styles.entitlementRowLeft}>
+                  <View className={styles.entitlementDot} style={{ background: '#8B5CF6' }} />
+                  <Text className={styles.entitlementRowLabel}>AI报告解读</Text>
+                  {aiAction.status && aiAction.status !== 'active' && (
+                    <Text className={styles.entitlementStatusTag}>
+                      {aiAction.status === 'frozen' ? '已冻结' : '已过期'}
+                    </Text>
+                  )}
+                </View>
+                <Text className={styles.entitlementRowValue}>
+                  {formatQuota(aiAction.is_unlimited, aiAction.remaining_quota, aiAction.total_quota)}
+                  {!aiAction.is_unlimited && aiAction.total_quota != null && (
+                    <Text className={styles.entitlementRowUnit}> 次可用</Text>
+                  )}
+                </Text>
+              </View>
+            )}
+          </View>
+        </View>
+      )}
 
       {/* Stats Grid */}
       <View className={styles.statsGrid}>

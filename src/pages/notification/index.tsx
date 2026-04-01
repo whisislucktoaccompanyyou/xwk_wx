@@ -15,6 +15,7 @@ import {
 import type { Notification } from '@/types'
 import SvgIcon from '@/components/SvgIcon'
 import { navigateTo, navigateBack } from '@/utils/navigate'
+import { showToast } from '@/store/toast'
 import styles from './index.module.scss'
 
 type ReadFilter = 'all' | 'unread' | 'read'
@@ -58,7 +59,9 @@ function tryNavigateFromNotification(n: Notification): void {
   const id = n.related_id
   if (!id || id < 1) return
   const t = String(n.related_type || '').toLowerCase()
-  if (t.includes('appointment') || t.includes('video') || t.includes('consult')) {
+  if (t === 'video_session') {
+    navigateTo(`/pages/video-session/detail?id=${id}`)
+  } else if (t.includes('appointment') || t.includes('consult')) {
     navigateTo(`/pages/appointment/detail?id=${id}`)
   }
 }
@@ -194,9 +197,14 @@ export default function NotificationPage() {
         const fresh = items.filter(x => !currentIds.has(x.id))
         if (fresh.length > 0) {
           setMsgList(prev => [...fresh, ...prev])
-          Taro.showToast({
-            title: fresh.length === 1 ? '您有新的消息' : `收到 ${fresh.length} 条新消息`,
-            icon: 'none',
+          const latest = fresh[0]
+          showToast({
+            title: latest.title,
+            message: latest.content ?? undefined,
+            senderLabel: senderStaffTypeLabel(latest.sender_staff_type) !== '无'
+              ? senderStaffTypeLabel(latest.sender_staff_type)
+              : '系统',
+            duration: 5000,
           })
         }
         await fetchUnreadBadge()

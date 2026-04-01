@@ -1002,18 +1002,21 @@
   margin-bottom: 8px;
 }
 
+.vcr-multi-card {
+  background: #fff;
+  border-radius: 28px;
+  border: 1px solid var(--home-border);
+  box-shadow: 0 2px 12px rgba(47, 79, 79, 0.06);
+  overflow: hidden;
+}
+
 .vcr-multi-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  width: 100%;
-  margin: 0 0 10px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
+  padding: 20px 24px;
+  border-bottom: 1px solid #F1F5F9;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -1021,11 +1024,46 @@
   opacity: 0.85;
 }
 
+.vcr-multi-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.vcr-multi-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #3B82F6, #2563EB);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
 .vcr-multi-summary {
-  margin: 0;
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 600;
-  color: #334155;
+  color: #0F172A;
+}
+
+.vcr-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 20px 24px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vcr-item-row:active {
+  background: #F8FAFC;
+}
+
+.vcr-item-row--bordered {
+  border-bottom: 1px solid #F1F5F9;
 }
 
 .vcr-multi-chevron {
@@ -1174,7 +1212,7 @@
 }
 
 .vcr-item-title {
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 600;
   color: #0F172A;
 }
@@ -1190,51 +1228,57 @@
 }
 
 .video-consult-detail-sheet {
-  padding: 12px 18px 24px;
-  max-height: 72vh;
+  padding: 20px 24px 32px;
+  max-height: 75vh;
   overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
 .vcds-handle {
-  width: 36px;
+  width: 40px;
   height: 4px;
   border-radius: 999px;
   background: #E2E8F0;
-  margin: 0 auto 14px;
+  margin: 0 auto 20px;
+}
+
+.vcds-header {
+  margin-bottom: 20px;
+  text-align: center;
 }
 
 .vcds-title {
-  margin: 0 0 8px;
-  font-size: 32px;
+  display: block;
+  font-size: 34px;
   font-weight: 700;
   color: #0F172A;
-  text-align: center;
+  margin-bottom: 6px;
 }
 
 .vcds-subtitle {
-  margin: 0 0 14px;
-  font-size: 26px;
-  line-height: 1.45;
-  color: #475569;
-  text-align: center;
+  display: block;
+  font-size: 24px;
+  color: #94A3B8;
 }
 
 .vcds-block {
-  border-radius: 12px;
-  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  border: 1px solid #F1F5F9;
   background: #F8FAFC;
-  padding: 12px 14px;
-  margin-bottom: 14px;
+  padding: 4px 20px;
+  margin-bottom: 20px;
+  overflow: hidden;
 }
 
 .vcds-row {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 8px 0;
-  font-size: 26px;
-  border-bottom: 1px solid #E2E8F0;
+  align-items: center;
+  padding: 18px 0;
+  font-size: 28px;
+  border-bottom: 1px solid #F1F5F9;
+  gap: 16px;
 }
 
 .vcds-row:last-of-type {
@@ -1244,31 +1288,61 @@
 .vcds-k {
   color: #64748B;
   flex-shrink: 0;
+  font-weight: 500;
 }
 
 .vcds-v {
   color: #0F172A;
-  font-weight: 500;
+  font-weight: 600;
   text-align: right;
   word-break: break-all;
+  flex: 1;
+  min-width: 0;
+}
+
+.vcds-v--id {
+  font-size: 24px;
+  color: #64748B;
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 55vw;
+}
+
+.vcds-sessions-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
 .vcds-sessions-title {
-  margin: 0 0 8px;
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 700;
-  color: #334155;
+  color: #0F172A;
+}
+
+.vcds-sessions-badge {
+  background: #FFF3E0;
+  border-radius: 999px;
+  padding: 4px 16px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #f08c00;
 }
 
 .vcds-session-list {
-  margin: 0 0 16px;
-  padding: 0;
-  list-style: none;
+  margin: 0 0 20px;
+  border-radius: 20px;
+  border: 1px solid #F1F5F9;
+  overflow: hidden;
 }
 
 .vcds-session-li {
-  padding: 12px 0;
+  padding: 18px 20px;
   border-bottom: 1px solid #F1F5F9;
+  background: #FAFAFA;
 }
 
 .vcds-session-li:last-child {
@@ -1280,7 +1354,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
+}
+
+.vcds-session-index {
   font-size: 26px;
   font-weight: 600;
   color: #0F172A;
@@ -1288,13 +1365,12 @@
 
 .vcds-session-meta {
   font-size: 22px;
-  color: #64748B;
+  color: #94A3B8;
   line-height: 1.5;
-  margin-top: 2px;
 }
 
 .vcds-close {
-  margin-top: 4px;
+  margin-top: 8px;
 }
 
 /* ====== 预约提交后统一卡片 (bp = booking-pending) ====== */

@@ -141,51 +141,60 @@ export default function StageRecovery({ userInfo, locked, stageRecords }: Props)
   return (
     <View>
 
-      <View className="recovery-tl-section">
-        <Text className="section-label">术后康复 · 出院第{currentPostOpDay}天</Text>
-        <View className="tl-cards">
-          {recoveryTimeline.map((rcNode, ni) => {
-            const clickable = Boolean(rcNode.route)
-            return (
-              <View key={`${rcNode.day}-${ni}`} className="tl-card-wrap">
-                <View
-                  className={`tl-card ${
-                    rcNode.done ? 'tl-card--done' : ''
-                  } ${!rcNode.done && rcNode.day > currentPostOpDay ? 'tl-card--upcoming' : ''} ${
-                    rcNode.type === 'review' ? 'tl-card--review' : ''
-                  } ${clickable ? 'tl-card--clickable' : ''}`}
-                  onClick={() => {
-                    if (rcNode.route) guardedNavigate(locked, rcNode.route)
-                  }}
-                >
-                  <View className="tl-card-icon">
+      <View className="stage-card-wrapper">
+        <View className="recovery-tl-section">
+          <Text className="section-label">术后康复 · 出院第{currentPostOpDay}天</Text>
+          <View className="tl-cards">
+            {recoveryTimeline.map((rcNode, ni) => {
+              const clickable = Boolean(rcNode.route)
+              return (
+                <View key={`${rcNode.day}-${ni}`} className="tl-card-wrap">
+                  <View
+                    className={`tl-card ${
+                      rcNode.done ? 'tl-card--done' : ''
+                    } ${!rcNode.done && rcNode.day > currentPostOpDay ? 'tl-card--upcoming' : ''} ${
+                      rcNode.type === 'review' ? 'tl-card--review' : ''
+                    } ${clickable ? 'tl-card--clickable' : ''}`}
+                    onClick={() => {
+                      if (rcNode.route) guardedNavigate(locked, rcNode.route)
+                    }}
+                  >
+                    <View className="tl-card-icon">
+                      {rcNode.done ? (
+                        <SvgIcon name="success" size={14} color="#fff" />
+                      ) : rcNode.type === 'review' ? (
+                        <SvgIcon name="calendar" size={14} color="#fff" />
+                      ) : (
+                        <SvgIcon name="clock" size={14} color="#fff" />
+                      )}
+                    </View>
+                    <Text className="tl-card-day">
+                      {rcNode.fixedDate || postOpDate(rcNode.day)}
+                      {!rcNode.fixedDate ? (
+                        <Text className="tl-card-date">第{rcNode.day}天</Text>
+                      ) : null}
+                    </Text>
+                    <Text className="tl-card-label">{rcNode.label}</Text>
                     {rcNode.done ? (
-                      <SvgIcon name="success" size={14} color="#fff" />
+                      <Text className="tl-card-badge tl-card-badge--done">已完成</Text>
                     ) : rcNode.type === 'review' ? (
-                      <SvgIcon name="calendar" size={14} color="#fff" />
-                    ) : (
-                      <SvgIcon name="clock" size={14} color="#fff" />
-                    )}
-                  </View>
-                  <Text className="tl-card-day">
-                    {rcNode.fixedDate || postOpDate(rcNode.day)}
-                    {!rcNode.fixedDate ? (
-                      <Text className="tl-card-date">第{rcNode.day}天</Text>
+                      <Text className="tl-card-badge tl-card-badge--review">待预约</Text>
+                    ) : !rcNode.done && rcNode.day > currentPostOpDay ? (
+                      <Text className="tl-card-badge tl-card-badge--pending">待完成</Text>
                     ) : null}
-                  </Text>
-                  <Text className="tl-card-label">{rcNode.label}</Text>
-                  {rcNode.done ? (
-                    <Text className="tl-card-badge tl-card-badge--done">已完成</Text>
-                  ) : rcNode.type === 'review' ? (
-                    <Text className="tl-card-badge tl-card-badge--review">待预约</Text>
-                  ) : !rcNode.done && rcNode.day > currentPostOpDay ? (
-                    <Text className="tl-card-badge tl-card-badge--pending">待完成</Text>
-                  ) : null}
+                  </View>
                 </View>
-              </View>
-            )
-          })}
+              )
+            })}
+          </View>
         </View>
+        {locked ? (
+          <View className="stage-card-mask">
+            <Text className="stage-card-mask-text">
+              请先完成<Text className="stage-card-mask-em">{currentStageName}</Text>阶段
+            </Text>
+          </View>
+        ) : null}
       </View>
 
       <View className="stage-card-wrapper">

@@ -27,6 +27,7 @@ export default defineAppConfig({
     'pages/review/schedule',
     'pages/review/guide',
     'pages/video-call/index',
+    'pages/video-session/detail',
   ],
   tabBar: {
     color: '#9CA3AF',

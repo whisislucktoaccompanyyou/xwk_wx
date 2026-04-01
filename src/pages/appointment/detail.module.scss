@@ -1,15 +1,47 @@
 .page {
   min-height: 100vh;
   background: var(--medical-secondary-bg, #fffaf0);
-  padding: 32px;
+  padding: 0;
   box-sizing: border-box;
+}
+
+.navBar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 24px 32px;
+  position: relative;
+}
+
+.backBtn {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  min-width: 100px;
+}
+
+.backText {
+  font-size: 32px;
+  color: var(--home-text, #2f4f4f);
+}
+
+.navTitle {
+  flex: 1;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--home-text, #2f4f4f);
+}
+
+.navRight {
+  min-width: 100px;
 }
 
 .card {
   background: #fffef9;
   border-radius: 28px;
   padding: 32px 28px;
-  margin-bottom: 32px;
+  margin: 0 32px 32px;
   box-shadow: 0 4px 24px rgba(47, 79, 79, 0.06);
   border: 1px solid #e3ece8;
 }
@@ -49,7 +81,7 @@
   display: flex;
   flex-direction: row;
   gap: 24px;
-  margin-top: 16px;
+  margin: 16px 32px;
 }
 
 .btn {
@@ -76,4 +108,5 @@
   color: #6f8484;
   padding: 96px 32px;
   font-size: 28px;
+  display: block;
 }

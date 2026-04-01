@@ -268,11 +268,28 @@ function startStreamChat(
 
     if (evt.session_id) handlers.onSessionId(String(evt.session_id))
 
-    const t = String(evt.type || '').toLowerCase()
-    if (t === 'error') { handlers.onError(String(evt.message || 'stream error')); return }
-    if (t === 'thinking' && typeof evt.content === 'string') { handlers.onThinking(evt.content); return }
-    if (t === 'answer_token' && typeof evt.content === 'string') { handlers.onToken(evt.content); return }
+    const t = String(evt.type || evt.event || '').toLowerCase()
+    if (t === 'error') { handlers.onError(String(evt.message || evt.error || 'stream error')); return }
     if (['done', 'complete', 'completed', 'finished', 'stream_finished'].includes(t)) { markDone(); return }
+
+    // thinking
+    if (t === 'thinking' && typeof evt.content === 'string') { handlers.onThinking(evt.content); return }
+
+    // answer token – accept various field/type naming conventions
+    const tokenText =
+      (t === 'answer_token' || t === 'token' || t === 'text' || t === 'delta' || t === 'chunk' || t === 'message')
+        ? (typeof evt.content === 'string' ? evt.content : typeof evt.text === 'string' ? evt.text : typeof evt.delta === 'string' ? evt.delta : null)
+        : null
+
+    if (tokenText !== null) { handlers.onToken(tokenText); return }
+
+    // fallback: if evt has a content/text/delta field but unknown type, treat as token
+    const fallbackText =
+      typeof evt.content === 'string' ? evt.content
+      : typeof evt.text === 'string' ? evt.text
+      : typeof evt.delta === 'string' ? evt.delta
+      : null
+    if (fallbackText !== null && fallbackText !== '') handlers.onToken(fallbackText)
   }
 
   function processChunk(text: string) {
@@ -416,10 +433,12 @@ export default function ChatPage() {
   function syncMessages() { setMessages([...messagesRef.current]) }
 
   function scheduleFlush() {
+    // immediately update the message content so streaming is visible
+    syncMessages()
+    // throttle scrollToBottom to avoid excessive scroll calls
     if (flushTimer.current) return
     flushTimer.current = setTimeout(() => {
       flushTimer.current = null
-      syncMessages()
       scrollToBottom()
     }, FLUSH_MS)
   }
@@ -785,20 +804,25 @@ export default function ChatPage() {
               )
             })}
 
-            {isLoading && (
-              <View className={`${styles.msgRow} ${styles.msgRowAi}`}>
-                <View className={styles.avatarAi}>
-                  <SvgIcon name="chatBot" size={36} color="#fff" className={styles.iconCenter} style={rpx(36)} />
-                </View>
-                <View className={`${styles.bubble} ${styles.bubbleAi} ${styles.bubbleLoading}`}>
-                  <View className={styles.typingDots}>
-                    <View className={`${styles.dot} ${styles.dot1}`} />
-                    <View className={`${styles.dot} ${styles.dot2}`} />
-                    <View className={`${styles.dot} ${styles.dot3}`} />
+            {isLoading && (() => {
+              const last = messages[messages.length - 1]
+              const waitingFirstToken = !last || last.role !== 'assistant' || (!last.content && !last.thinking)
+              if (!waitingFirstToken) return null
+              return (
+                <View className={`${styles.msgRow} ${styles.msgRowAi}`}>
+                  <View className={styles.avatarAi}>
+                    <SvgIcon name="chatBot" size={36} color="#fff" className={styles.iconCenter} style={rpx(36)} />
+                  </View>
+                  <View className={`${styles.bubble} ${styles.bubbleAi} ${styles.bubbleLoading}`}>
+                    <View className={styles.typingDots}>
+                      <View className={`${styles.dot} ${styles.dot1}`} />
+                      <View className={`${styles.dot} ${styles.dot2}`} />
+                      <View className={`${styles.dot} ${styles.dot3}`} />
+                    </View>
                   </View>
                 </View>
-              </View>
-            )}
+              )
+            })()}
           </View>
         )}
         <View id="anchor-a" />

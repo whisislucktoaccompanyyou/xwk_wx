@@ -268,6 +268,7 @@ export const useUserStore = create<UserState>((set, get) => ({
       entitlementTier: pkg.tier,
       entitlementActions: Array.isArray(pkg.actions) ? pkg.actions : [],
       entitlementIsDefaultFree: !!pkg.is_default_free,
+      entitlementExpiresAt: pkg.expires_at ?? null,
       carePackage: pkg.tier === 'premium' ? 'premium' : 'standard',
       isPremium: pkg.tier === 'premium' || pkg.tier === 'comfort',
     }

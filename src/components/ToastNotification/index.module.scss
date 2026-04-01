@@ -1,0 +1,136 @@
+.container {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  pointer-events: none;
+  padding: 20px 24px 0;
+  gap: 16px;
+}
+
+.card {
+  pointer-events: auto;
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 8px 32px rgba(47, 79, 79, 0.13), 0 2px 8px rgba(47, 79, 79, 0.06);
+  overflow: hidden;
+  animation: slideDown 0.38s cubic-bezier(0.34, 1.3, 0.64, 1) both;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-56px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 顶部倒计时进度条 */
+.progressBar {
+  height: 3px;
+  background: rgba(122, 174, 158, 0.15);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #7aae9e, #a8d0c4);
+  border-radius: 0 2px 2px 0;
+  transform-origin: left center;
+  animation: shrink linear forwards;
+}
+
+@keyframes shrink {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+/* 内容行 */
+.body {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 28px 32px;
+  gap: 20px;
+}
+
+/* 左侧图标 */
+.iconWrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+  background: #edf5f2;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.redDot {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  background: #ff3b30;
+  border-radius: 50%;
+  border: 3px solid #fff;
+}
+
+/* 中间文字 */
+.content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  font-size: 30px;
+  font-weight: 700;
+  color: #2f4f4f;
+  line-height: 1.35;
+}
+
+.message {
+  font-size: 24px;
+  color: #647676;
+  line-height: 1.5;
+}
+
+/* 右侧标签 + 时间 */
+.meta {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.senderTag {
+  background: #edf5f2;
+  color: #7aae9e;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 4px 16px;
+  border-radius: 999px;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+}
+
+.time {
+  font-size: 22px;
+  color: #9ca3af;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}

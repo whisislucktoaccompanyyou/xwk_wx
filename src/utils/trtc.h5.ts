@@ -156,6 +156,13 @@ function bindCallReceivedIntercept() {
       } else {
         console.warn('[通话事件] userData 中没有 session_id')
       }
+
+      // 来电拦截器触发即代表有来电，直接激活接听界面，不依赖状态字符串匹配
+      resetReporterCallState()
+      setSdkStyleEnabled(true)
+      useTrtcReadyStore.setState({ callActive: true })
+      console.log('[通话事件] callActive 已激活，等待患者接听')
+
       return result
     };
 
@@ -203,7 +210,11 @@ function onStatusChanged(payload: { oldStatus?: string; newStatus?: string }) {
   const { oldStatus, newStatus } = payload
   console.log('[通话事件] 状态变更:', oldStatus, '→', newStatus)
 
-  if (_STATUS && newStatus === _STATUS.BE_INVITED) {
+  // BE_INVITED 或 calling 均视为来电状态（不同 SDK 版本字符串不同）
+  const isBeInvited = (s?: string) =>
+    !!s && ((_STATUS && s === _STATUS.BE_INVITED) || s === 'calling')
+
+  if (isBeInvited(newStatus) && !isBeInvited(oldStatus)) {
     console.log('[通话事件] 收到来电，重置通话状态')
     resetReporterCallState()
     setSdkStyleEnabled(true)
@@ -211,10 +222,11 @@ function onStatusChanged(payload: { oldStatus?: string; newStatus?: string }) {
   }
 
   if (
-    _STATUS &&
     !reporter.accepted &&
-    oldStatus === _STATUS.BE_INVITED &&
-    (newStatus === _STATUS.CALLING_C2C_VIDEO || newStatus === _STATUS.CALLING_C2C_AUDIO)
+    isBeInvited(oldStatus) &&
+    newStatus &&
+    newStatus !== 'idle' &&
+    !isBeInvited(newStatus)
   ) {
     reporter.accepted = true
     setSdkStyleEnabled(true)
@@ -222,7 +234,10 @@ function onStatusChanged(payload: { oldStatus?: string; newStatus?: string }) {
     console.log('[通话事件] 通话已接通, session_id =', reporter.sessionIdFromUserData)
   }
 
-  if (oldStatus && _STATUS && newStatus === _STATUS.IDLE) {
+  const isIdle = (s?: string) =>
+    !!s && ((_STATUS && s === _STATUS.IDLE) || s === 'idle')
+
+  if (oldStatus && isIdle(newStatus)) {
     reporter.sessionIdFromUserData = null
     setSdkStyleEnabled(false)
     useTrtcReadyStore.setState({ callActive: false })

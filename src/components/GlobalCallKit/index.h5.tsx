@@ -6,7 +6,7 @@
  * 通话状态通过 TUIStore.watch 独立监听，不依赖组件。
  */
 
-import { FC, useState, useEffect, ComponentType } from 'react'
+import { FC, useState, useEffect, ComponentType, CSSProperties } from 'react'
 import { View } from '@tarojs/components'
 import { useTrtcReady, useCallActive, getStatusChangedCallback } from '@/utils/trtc'
 import TrtcErrorBoundary from '@/components/TrtcErrorBoundary'
@@ -14,6 +14,19 @@ import styles from './index.module.scss'
 
 interface CallKitProps {
   statusChanged?: (payload: { oldStatus?: string; newStatus?: string }) => void
+  style?: CSSProperties
+}
+
+const callKitStyle: CSSProperties = {
+  position: 'fixed',
+  top: 0,
+  left: 0,
+  width: '100vw',
+  height: '100vh',
+  maxWidth: '100vw',
+  maxHeight: '100vh',
+  overflow: 'hidden',
+  boxSizing: 'border-box',
 }
 
 const GlobalCallKit: FC = () => {
@@ -35,7 +48,7 @@ const GlobalCallKit: FC = () => {
   return (
     <TrtcErrorBoundary>
       <View className={styles.globalCallkit}>
-        <CallKit statusChanged={statusChangedCb} />
+        <CallKit statusChanged={statusChangedCb} style={callKitStyle} />
       </View>
     </TrtcErrorBoundary>
   )

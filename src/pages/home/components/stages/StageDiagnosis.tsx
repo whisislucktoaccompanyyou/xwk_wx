@@ -198,16 +198,22 @@ export default function StageDiagnosis({ locked, hasCTReport, stageRecords, user
   )
 
   const preDiagnosisInPersonRemaining = useMemo(() => {
-    const unlimited = !!getEntitlementAction(userInfo?.entitlementActions, ACTION_IN_PERSON)?.is_unlimited
-    if (unlimited) return -1
+    const act = getEntitlementAction(userInfo?.entitlementActions, ACTION_IN_PERSON)
+    if (act?.is_unlimited) return -1
+    // 优先用后端返回的 remaining_quota
+    if (act?.remaining_quota != null) return act.remaining_quota
+    // 降级到本地统计
     const limit = getPreDiagnosisMonthlyInPersonLimitByTier(userInfo)
     const used = countPreDiagnosisAppointmentsThisMonth(homeAppointments, 'in_person')
     return Math.max(0, limit - used)
   }, [userInfo, homeAppointments])
 
   const preDiagnosisVideoRemaining = useMemo(() => {
-    const unlimited = !!getEntitlementAction(userInfo?.entitlementActions, ACTION_VIDEO)?.is_unlimited
-    if (unlimited) return -1
+    const act = getEntitlementAction(userInfo?.entitlementActions, ACTION_VIDEO)
+    if (act?.is_unlimited) return -1
+    // 优先用后端返回的 remaining_quota
+    if (act?.remaining_quota != null) return act.remaining_quota
+    // 降级到本地统计
     const limit = getPreDiagnosisMonthlyVideoLimitByTier(userInfo)
     const used = countPreDiagnosisAppointmentsThisMonth(homeAppointments, 'video_call')
     return Math.max(0, limit - used)
@@ -221,14 +227,18 @@ export default function StageDiagnosis({ locked, hasCTReport, stageRecords, user
     () => !!getEntitlementAction(userInfo?.entitlementActions, ACTION_VIDEO)?.is_unlimited,
     [userInfo],
   )
-  const preDiagnosisVideoUsedThisMonth = useMemo(
-    () => countPreDiagnosisAppointmentsThisMonth(homeAppointments, 'video_call'),
-    [homeAppointments],
-  )
-  const preDiagnosisVideoMonthlyLimit = useMemo(
-    () => getPreDiagnosisMonthlyVideoLimitByTier(userInfo),
-    [userInfo],
-  )
+  const preDiagnosisVideoUsedThisMonth = useMemo(() => {
+    const act = getEntitlementAction(userInfo?.entitlementActions, ACTION_VIDEO)
+    // 优先用后端 consumed_quota，否则本地统计
+    if (act?.consumed_quota != null) return act.consumed_quota
+    return countPreDiagnosisAppointmentsThisMonth(homeAppointments, 'video_call')
+  }, [userInfo, homeAppointments])
+  const preDiagnosisVideoMonthlyLimit = useMemo(() => {
+    const act = getEntitlementAction(userInfo?.entitlementActions, ACTION_VIDEO)
+    if (act?.is_unlimited) return 0
+    if (act?.total_quota != null) return act.total_quota
+    return getPreDiagnosisMonthlyVideoLimitByTier(userInfo)
+  }, [userInfo])
   const canBookVideoConsultComputed = useMemo(
     () => canBookPreDiagnosisVideoConsult(userInfo, homeAppointments, { userOnPreDiagnosisHomeStage: true }),
     [userInfo, homeAppointments],
@@ -238,14 +248,17 @@ export default function StageDiagnosis({ locked, hasCTReport, stageRecords, user
     () => !!getEntitlementAction(userInfo?.entitlementActions, ACTION_IN_PERSON)?.is_unlimited,
     [userInfo],
   )
-  const preDiagnosisInPersonUsedThisMonth = useMemo(
-    () => countPreDiagnosisAppointmentsThisMonth(homeAppointments, 'in_person'),
-    [homeAppointments],
-  )
-  const preDiagnosisInPersonMonthlyLimit = useMemo(
-    () => getPreDiagnosisMonthlyInPersonLimitByTier(userInfo),
-    [userInfo],
-  )
+  const preDiagnosisInPersonUsedThisMonth = useMemo(() => {
+    const act = getEntitlementAction(userInfo?.entitlementActions, ACTION_IN_PERSON)
+    if (act?.consumed_quota != null) return act.consumed_quota
+    return countPreDiagnosisAppointmentsThisMonth(homeAppointments, 'in_person')
+  }, [userInfo, homeAppointments])
+  const preDiagnosisInPersonMonthlyLimit = useMemo(() => {
+    const act = getEntitlementAction(userInfo?.entitlementActions, ACTION_IN_PERSON)
+    if (act?.is_unlimited) return 0
+    if (act?.total_quota != null) return act.total_quota
+    return getPreDiagnosisMonthlyInPersonLimitByTier(userInfo)
+  }, [userInfo])
   const canBookInPersonConsultComputed = useMemo(
     () => canBookPreDiagnosisInPersonConsult(userInfo, homeAppointments, { userOnPreDiagnosisHomeStage: true }),
     [userInfo, homeAppointments],
@@ -877,15 +890,6 @@ export default function StageDiagnosis({ locked, hasCTReport, stageRecords, user
             <View className="vs-tip vs-tip--remind">
               <Text>请提前 10 分钟打开此页面，保持网络畅通，准备接听</Text>
             </View>
-            {videoSessionId ? (
-              <Button
-                type="primary"
-                className="medical-cta-btn"
-                onClick={() => guardedNavigate(locked, `/pages/video-call/index?sessionId=${videoSessionId}`)}
-              >
-                进入视频咨询
-              </Button>
-            ) : null}
           </View>
           {locked ? (
             <View className="stage-card-mask">
@@ -917,21 +921,26 @@ export default function StageDiagnosis({ locked, hasCTReport, stageRecords, user
               <SvgIcon name="arrow" size={14} color="#999" className="vcr-card-arrow" />
             </View>
           ) : (
-            <View>
+            <View className="vcr-multi-card">
               <View className="vcr-multi-header" onClick={() => setRecordsExpanded(!recordsExpanded)}>
-                <Text className="vcr-multi-summary">
-                  已完成 {completedGroups.length} 次视频咨询预约
-                </Text>
+                <View className="vcr-multi-header-left">
+                  <View className="vcr-multi-icon-wrap">
+                    <SvgIcon name="play" size={13} color="#fff" />
+                  </View>
+                  <Text className="vcr-multi-summary">
+                    已完成 {completedGroups.length} 次视频咨询预约
+                  </Text>
+                </View>
                 <SvgIcon name={recordsExpanded ? 'arrowUp' : 'arrowDown'} size={14} color="#999" />
               </View>
               <View className="video-consult-records-list video-consult-records-list--flat">
-                {multiList.map(g => (
-                  <View key={g.appointmentId} className="video-consult-record-item" onClick={() => void openDetail(g)}>
+                {multiList.map((g, idx) => (
+                  <View key={g.appointmentId} className={`vcr-item-row ${idx < multiList.length - 1 ? 'vcr-item-row--bordered' : ''}`} onClick={() => void openDetail(g)}>
                     <View className="vcr-item-text">
                       <Text className="vcr-item-title">{formatDateTimeISO(g.scheduledTime || '') || `预约 #${g.appointmentId}`}</Text>
                       <Text className="vcr-item-meta">共 {g.callCount} 次通话 · 查看详情</Text>
                     </View>
-                    <SvgIcon name="arrow" size={14} color="#999" className="vcr-item-arrow" />
+                    <SvgIcon name="arrow" size={14} color="#C0C8D4" className="vcr-item-arrow" />
                   </View>
                 ))}
               </View>
@@ -1258,12 +1267,14 @@ export default function StageDiagnosis({ locked, hasCTReport, stageRecords, user
         {detailGroup ? (
           <ScrollView scrollY className="video-consult-detail-sheet">
             <View className="vcds-handle" />
-            <Text className="vcds-title">预约通话详情</Text>
-            <Text className="vcds-subtitle">本次预约共 {detailGroup.callCount} 次视频通话</Text>
+            <View className="vcds-header">
+              <Text className="vcds-title">预约通话详情</Text>
+              <Text className="vcds-subtitle">本次预约共 {detailGroup.callCount} 次视频通话</Text>
+            </View>
             <View className="vcds-block">
               <View className="vcds-row">
                 <Text className="vcds-k">预约编号</Text>
-                <Text className="vcds-v">{detailGroup.appointmentId}</Text>
+                <Text className="vcds-v vcds-v--id">{detailGroup.appointmentId}</Text>
               </View>
               <View className="vcds-row">
                 <Text className="vcds-k">预约状态</Text>
@@ -1285,13 +1296,18 @@ export default function StageDiagnosis({ locked, hasCTReport, stageRecords, user
                 ) : null}
               </View>
             ) : null}
-            <Text className="vcds-sessions-title">通话记录（{detailGroup.callCount} 次）</Text>
+            <View className="vcds-sessions-header">
+              <Text className="vcds-sessions-title">通话记录</Text>
+              <View className="vcds-sessions-badge"><Text>{detailGroup.callCount} 次</Text></View>
+            </View>
             <View className="vcds-session-list">
               {detailGroup.sessions.map((s, idx) => (
                 <View key={idx} className="vcds-session-li">
                   <View className="vcds-session-head">
-                    <Text>第 {idx + 1} 次</Text>
-                    <Text className="vcds-session-tag">{videoSessionStatusLabel(s.session_status)}</Text>
+                    <View className="vcds-session-index"><Text>第 {idx + 1} 次</Text></View>
+                    {videoSessionStatusLabel(s.session_status) !== '—' && (
+                      <Text className="vcds-session-tag">{videoSessionStatusLabel(s.session_status)}</Text>
+                    )}
                   </View>
                   {s.planned_start_time ? (
                     <Text className="vcds-session-meta">计划开始：{formatDateTimeISO(String(s.planned_start_time))}</Text>
@@ -1299,7 +1315,7 @@ export default function StageDiagnosis({ locked, hasCTReport, stageRecords, user
                 </View>
               ))}
             </View>
-            <Button type="primary" className="vcds-close" block onClick={() => setShowDetail(false)}>
+            <Button type="primary" className="medical-cta-btn vcds-close" block onClick={() => setShowDetail(false)}>
               关闭
             </Button>
           </ScrollView>

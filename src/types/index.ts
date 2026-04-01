@@ -34,15 +34,19 @@ export interface EntitlementAction {
   action_type: string
   is_unlimited?: boolean
   status?: string
-  remaining_quota?: number
-  total_quota?: number
+  remaining_quota?: number | null
+  total_quota?: number | null
   consumed_quota?: number
+  expires_at?: string | null
 }
+
 
 export interface EntitlementPackage {
   tier: EntitlementTier
   actions: EntitlementAction[]
   is_default_free: boolean
+  expires_at?: string | null
+  started_at?: string | null
 }
 
 export interface UserInfo {
@@ -74,6 +78,7 @@ export interface UserInfo {
   entitlementTier?: EntitlementTier | null
   entitlementActions?: EntitlementAction[]
   entitlementIsDefaultFree?: boolean
+  entitlementExpiresAt?: string | null
   carePackage?: string
 }
 

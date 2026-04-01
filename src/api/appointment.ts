@@ -70,3 +70,23 @@ export function confirmAppointment(appointmentId: number | string, data: Confirm
 export function submitPatientConclusion(data: SubmitConclusionParams) {
   return request({ url: '/patient/conclusions', method: 'POST', data })
 }
+
+export interface VideoSessionOut {
+  id: number | string
+  status?: string
+  scheduled_time?: string
+  patient_id?: number | string
+  patient_name?: string
+  assigned_doctor_id?: number | string
+  appointment_type?: string
+  stage_type?: string
+  notes?: string
+  conclusion?: string
+  created_at?: string
+  updated_at?: string
+}
+
+export function getVideoSession(sessionId: number | string) {
+  const id = String(sessionId).trim()
+  return request<VideoSessionOut>({ url: `/patient/video-sessions/${encodeURIComponent(id)}` })
+}

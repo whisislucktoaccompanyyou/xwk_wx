@@ -5,18 +5,28 @@ import { getAppointment, confirmAppointment } from '@/api/appointment'
 import { statusMap } from '@/data/mock'
 import type { Appointment } from '@/types'
 import { formatDateTime } from '@/utils/format'
-import { navigateTo } from '@/utils/navigate'
+import { navigateTo, navigateBack } from '@/utils/navigate'
 import styles from './detail.module.scss'
+
+const APPOINTMENT_TYPE_LABELS: Record<string, string> = {
+  video_call: '视频问诊',
+  online_video: '线上视频',
+  recovery_video: '康复视频',
+  in_person: '线下面诊',
+  offline: '线下面诊',
+  admission: '入院安排',
+}
 
 function mapAppt(a: any): Appointment | null {
   if (!a?.id) return null
+  const rawType = a.appointment_type || a.type || ''
   return {
     id: Number(a.id),
-    type: a.type || '',
-    typeName: a.type_name || a.typeName || a.type || '',
-    doctorName: a.doctor_name || a.doctorName || '—',
+    type: rawType,
+    typeName: a.type_name || a.typeName || APPOINTMENT_TYPE_LABELS[rawType] || rawType || '预约',
+    doctorName: a.doctor_name || a.doctorName || a.assigned_doctor_name || '王医生',
     doctorTitle: a.doctor_title || a.doctorTitle || '',
-    scheduledAt: a.scheduled_at || a.scheduledAt || '',
+    scheduledAt: a.scheduled_time || a.scheduled_at || a.scheduledAt || '',
     duration: Number(a.duration) || 0,
     status: a.status || 'pending',
     statusText: a.status_text || a.statusText || '',
@@ -65,23 +75,50 @@ export default function AppointmentDetailPage() {
   }, [appt])
 
   if (loading) {
-    return <View className={styles.page}><Text className={styles.empty}>加载中…</Text></View>
+    return (
+      <View className={styles.page}>
+        <View className={styles.navBar}>
+          <View className={styles.backBtn} onClick={navigateBack}>
+            <Text className={styles.backText}>‹ 返回</Text>
+          </View>
+        </View>
+        <Text className={styles.empty}>加载中…</Text>
+      </View>
+    )
   }
   if (!appt) {
-    return <View className={styles.page}><Text className={styles.empty}>未找到预约</Text></View>
+    return (
+      <View className={styles.page}>
+        <View className={styles.navBar}>
+          <View className={styles.backBtn} onClick={navigateBack}>
+            <Text className={styles.backText}>‹ 返回</Text>
+          </View>
+        </View>
+        <Text className={styles.empty}>未找到预约</Text>
+      </View>
+    )
   }
 
   const st = statusMap[appt.status]
+  const statusLabel = appt.statusText || st?.text || appt.status
+  const statusColor = st?.color || '#f08c00'
   const canConfirm = appt.status === 'pending' || appt.status === 'notified'
   const canVideo = ['online_video', 'recovery_video'].includes(appt.type) && appt.status === 'confirmed'
 
   return (
     <View className={styles.page}>
+      <View className={styles.navBar}>
+        <View className={styles.backBtn} onClick={navigateBack}>
+          <Text className={styles.backText}>‹ 返回</Text>
+        </View>
+        <Text className={styles.navTitle}>{appt.typeName || '预约详情'}</Text>
+        <View className={styles.navRight} />
+      </View>
       <View className={styles.card}>
         <Text className={styles.title}>{appt.typeName || '预约'}</Text>
         <View className={styles.row}>
           <Text className={styles.label}>状态</Text>
-          <Text className={styles.value} style={{ color: st?.color || '#f08c00' }}>{appt.statusText || st?.text || appt.status}</Text>
+          <Text className={styles.value} style={{ color: statusColor }}>{statusLabel}</Text>
         </View>
         <View className={styles.row}>
           <Text className={styles.label}>时间</Text>

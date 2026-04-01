@@ -63,9 +63,42 @@ export default defineConfig(async (merge) => {
       devServer: {
         port: 5180,
         host: 'localhost',
+        setupMiddlewares(middlewares: any, devServer: any) {
+          // Directly proxy the SSE stream endpoint using Node http to avoid buffering
+          const http = require('http')
+          const backendHost = (process.env.PROXY_TARGET || 'http://219.147.100.45:20357').replace(/^https?:\/\//, '').replace(/\/$/, '')
+          const [backendHostname, backendPort] = backendHost.split(':')
+
+          devServer.app.post('/api/v1/patient/qa/chat/stream', (req: any, res: any) => {
+            const chunks: Buffer[] = []
+            req.on('data', (chunk: Buffer) => chunks.push(chunk))
+            req.on('end', () => {
+              const body = Buffer.concat(chunks)
+              const proxyReq = http.request({
+                hostname: backendHostname,
+                port: backendPort || 80,
+                path: '/api/v1/patient/qa/chat/stream',
+                method: 'POST',
+                headers: {
+                  ...req.headers,
+                  host: backendHostname,
+                  'content-length': body.length,
+                },
+              }, (proxyRes: any) => {
+                res.writeHead(proxyRes.statusCode, proxyRes.headers)
+                proxyRes.pipe(res)
+              })
+              proxyReq.on('error', (err: Error) => { res.writeHead(502); res.end(err.message) })
+              proxyReq.write(body)
+              proxyReq.end()
+            })
+          })
+
+          return middlewares
+        },
         proxy: {
           '/api/v1': {
-            target: 'http://219.147.100.45:20357',
+            target: process.env.PROXY_TARGET || 'http://219.147.100.45:20357',
             changeOrigin: true,
           },
         },

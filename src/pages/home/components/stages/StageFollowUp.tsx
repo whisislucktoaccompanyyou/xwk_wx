@@ -152,7 +152,6 @@ export default function StageFollowUp({ userInfo, locked }: Props) {
     submitting: fuDoctorSubmitting,
     consultRemaining,
     submit: submitFuDoctor,
-    enterCall: enterFuDoctorCall,
     refresh: refreshFuDoctor,
   } = useFuDoctorBooking(
     typeof patientId === 'number' ? patientId : undefined,
@@ -176,11 +175,6 @@ export default function StageFollowUp({ userInfo, locked }: Props) {
     if (blockIfStageLocked(locked)) return
     void submitFuDoctor()
   }, [locked, submitFuDoctor])
-
-  const onEnterFuDoctorCall = useCallback(() => {
-    if (blockIfStageLocked(locked)) return
-    enterFuDoctorCall()
-  }, [locked, enterFuDoctorCall])
 
   const goToUploadMaterial = useCallback(() => {
     if (blockIfStageLocked(locked)) return
@@ -365,14 +359,7 @@ export default function StageFollowUp({ userInfo, locked }: Props) {
                     <Text className="video-notice-value">{fuDoctorBooking.doctorName}</Text>
                   </View>
                 </View>
-                <Button
-                  type="primary"
-                  block
-                  className="medical-cta-btn"
-                  onClick={() => void onEnterFuDoctorCall()}
-                >
-                  进入视频咨询
-                </Button>
+                <Text className="video-notice-tip">请提前 10 分钟打开此页面，保持网络畅通，准备接听</Text>
               </View>
             ) : null}
 
